@@ -532,8 +532,18 @@ function App() {
   });
 
   return (
-    <>
-      <h1>Just Shred It</h1>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
+      <h1 style={{ 
+        textAlign: 'center', 
+        padding: '20px', 
+        margin: '0', 
+        backgroundColor: '#007bff', 
+        color: 'white',
+        fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
+        fontWeight: 'bold'
+      }}>
+        Just Shred It
+      </h1>
       
       {/* Show welcome page when not logged in and no specific form is showing */}
       {!user && !showClientLogin && !showTrainerLogin && !showNewClient && !showNewTrainer && (
@@ -689,7 +699,7 @@ function App() {
           </div>
       </div>
       )}
-    </>
+    </div>
   );
 }
 

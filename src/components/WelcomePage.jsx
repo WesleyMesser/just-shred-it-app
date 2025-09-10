@@ -2,45 +2,109 @@ import React from 'react';
 
 const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer }) => {
   return (
-    <>
+    <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{ textAlign: 'center', margin: '20px 0' }}>
-        <h2>Welcome to Just Shred It!</h2>
-        <p>Select an option below to get started</p>
+        <h2 style={{ fontSize: 'clamp(1.5rem, 4vw, 2rem)', marginBottom: '10px' }}>Welcome to Just Shred It!</h2>
+        <p style={{ fontSize: 'clamp(1rem, 3vw, 1.2rem)', color: '#666' }}>Select an option below to get started</p>
       </div>
 
-      {/* Navigation Buttons */}
-      <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'flex-start', margin: '20px 0' }}>
-        {/* Client Side Buttons - Left */}
-        <div style={{ flex: 1, textAlign: 'center', borderRight: '2px solid #e0e0e0', paddingRight: '20px' }}>
-          <h3 style={{ color: '#007bff', marginBottom: '15px' }}>Client Portal</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      {/* Navigation Buttons - Responsive Grid */}
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
+        gap: '20px', 
+        margin: '20px 0',
+        padding: '0 10px'
+      }}>
+        {/* Client Side Buttons */}
+        <div style={{ 
+          textAlign: 'center', 
+          padding: '20px', 
+          backgroundColor: 'white',
+          borderRadius: '8px',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          border: '2px solid #007bff'
+        }}>
+          <h3 style={{ color: '#007bff', marginBottom: '20px', fontSize: '1.3rem' }}>Client Portal</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
             <button onClick={onClientLogin}
-                    style={{ padding: '10px 20px', margin: '5px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', width: '150px' }}>
+                    style={{ 
+                      padding: '12px 24px', 
+                      backgroundColor: '#007bff', 
+                      color: 'white', 
+                      border: 'none', 
+                      borderRadius: '6px', 
+                      cursor: 'pointer', 
+                      width: '100%',
+                      fontSize: '1rem',
+                      fontWeight: 'bold',
+                      minHeight: '44px' // Touch-friendly
+                    }}>
               Client Login
             </button>
             <button onClick={onNewClient}
-                    style={{ padding: '10px 20px', margin: '5px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', width: '150px' }}>
+                    style={{ 
+                      padding: '12px 24px', 
+                      backgroundColor: '#28a745', 
+                      color: 'white', 
+                      border: 'none', 
+                      borderRadius: '6px', 
+                      cursor: 'pointer', 
+                      width: '100%',
+                      fontSize: '1rem',
+                      fontWeight: 'bold',
+                      minHeight: '44px' // Touch-friendly
+                    }}>
               New Client
             </button>
           </div>
         </div>
         
-        {/* Trainer Side Buttons - Right */}
-        <div style={{ flex: 1, textAlign: 'center', paddingLeft: '20px' }}>
-          <h3 style={{ color: '#17a2b8', marginBottom: '15px' }}>Trainer Portal</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        {/* Trainer Side Buttons */}
+        <div style={{ 
+          textAlign: 'center', 
+          padding: '20px', 
+          backgroundColor: 'white',
+          borderRadius: '8px',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          border: '2px solid #17a2b8'
+        }}>
+          <h3 style={{ color: '#17a2b8', marginBottom: '20px', fontSize: '1.3rem' }}>Trainer Portal</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
             <button onClick={onTrainerLogin}
-                    style={{ padding: '10px 20px', margin: '5px', backgroundColor: '#17a2b8', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', width: '150px' }}>
+                    style={{ 
+                      padding: '12px 24px', 
+                      backgroundColor: '#17a2b8', 
+                      color: 'white', 
+                      border: 'none', 
+                      borderRadius: '6px', 
+                      cursor: 'pointer', 
+                      width: '100%',
+                      fontSize: '1rem',
+                      fontWeight: 'bold',
+                      minHeight: '44px' // Touch-friendly
+                    }}>
               Trainer Login
             </button>
             <button onClick={onNewTrainer}
-                    style={{ padding: '10px 20px', margin: '5px', backgroundColor: '#ffc107', color: 'black', border: 'none', borderRadius: '4px', cursor: 'pointer', width: '150px' }}>
+                    style={{ 
+                      padding: '12px 24px', 
+                      backgroundColor: '#ffc107', 
+                      color: 'black', 
+                      border: 'none', 
+                      borderRadius: '6px', 
+                      cursor: 'pointer', 
+                      width: '100%',
+                      fontSize: '1rem',
+                      fontWeight: 'bold',
+                      minHeight: '44px' // Touch-friendly
+                    }}>
               New Trainer
             </button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

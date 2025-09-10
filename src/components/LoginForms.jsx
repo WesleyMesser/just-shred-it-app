@@ -33,34 +33,75 @@ const LoginForms = ({
   availableTrainers,
   onFetchTrainers
 }) => {
+  
+  // Mobile-friendly input styles
+  const inputStyle = {
+    padding: '12px',
+    margin: '8px 0',
+    width: '100%',
+    maxWidth: '300px',
+    border: '1px solid #ccc',
+    borderRadius: '6px',
+    fontSize: '16px', // Prevents zoom on iOS
+    minHeight: '44px' // Touch-friendly
+  };
+
+  const buttonStyle = {
+    padding: '12px 24px',
+    margin: '8px 0',
+    border: 'none',
+    borderRadius: '6px',
+    cursor: 'pointer',
+    fontSize: '1rem',
+    fontWeight: 'bold',
+    minHeight: '44px', // Touch-friendly
+    width: '100%',
+    maxWidth: '300px'
+  };
+
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'flex-start', margin: '20px 0' }}>
-      {/* Client Side - Left */}
-      <div style={{ flex: 1, textAlign: 'center', paddingRight: '20px', minHeight: '400px' }}>
-        <h2 style={{ color: '#007bff' }}>Client Portal</h2>
+    <div style={{ 
+      display: 'grid', 
+      gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
+      gap: '20px', 
+      margin: '20px 0',
+      padding: '0 20px',
+      maxWidth: '1200px',
+      margin: '20px auto'
+    }}>
+      {/* Client Side */}
+      <div style={{ 
+        textAlign: 'center', 
+        padding: '20px', 
+        backgroundColor: 'white',
+        borderRadius: '8px',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+        border: '2px solid #007bff'
+      }}>
+        <h2 style={{ color: '#007bff', fontSize: 'clamp(1.2rem, 3vw, 1.5rem)' }}>Client Portal</h2>
         
         {/* Client Login Form */}
         {showClientLogin && (
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#007bff', margin: 0 }}>Client Login</h3>
+              <h3 style={{ color: '#007bff', margin: 0, fontSize: '1.2rem' }}>Client Login</h3>
               <button onClick={onBackToWelcome}
-                      style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
                 ← Back
               </button>
             </div>
-            <p>Enter your email to get started</p>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <p style={{ fontSize: '0.9rem', color: '#666' }}>Enter your credentials to get started</p>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
               <input type="email" placeholder="Enter your email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="password" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <button onClick={() => onLogin(loginEmail, loginPassword, 'client')} disabled={loggingIn}
-                      style={{ padding: '10px 20px', margin: '10px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                      style={{ ...buttonStyle, backgroundColor: '#007bff', color: 'white' }}>
                 {loggingIn ? 'Logging in...' : 'Login as Client'}
               </button>
               <button onClick={onShowPasswordReset}
-                style={{ padding: '5px 10px', margin: '5px', backgroundColor: 'transparent', color: '#007bff', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
+                      style={{ ...buttonStyle, backgroundColor: 'transparent', color: '#007bff', textDecoration: 'underline', minHeight: '36px' }}>
                 Forgot Password?
               </button>
             </div>
@@ -69,32 +110,33 @@ const LoginForms = ({
         
         {/* New Client Form */}
         {showNewClient && (
-          <>
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#007bff', margin: 0 }}>Create New Client Account</h3>
+              <h3 style={{ color: '#007bff', margin: 0, fontSize: '1.2rem' }}>Create New Client Account</h3>
               <button onClick={onBackToWelcome}
-                      style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
                 ← Back
               </button>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <p style={{ fontSize: '0.9rem', color: '#666' }}>Create your client account</p>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
               <input type="text" placeholder="First Name" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="text" placeholder="Last Initial" value={lastInitial} onChange={(e) => setLastInitial(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="text" placeholder="Team Name" value={teamName} onChange={(e) => setTeamName(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               
               {/* Trainer Selection */}
-              <div style={{ width: '250px', margin: '10px' }}>
-                <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', color: '#333' }}>
+              <div style={{ width: '100%', maxWidth: '300px', margin: '8px 0' }}>
+                <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', color: '#333', textAlign: 'left' }}>
                   Select Your Trainer:
                 </label>
                 <select 
                   value={selectedTrainerId} 
                   onChange={(e) => setSelectedTrainerId(e.target.value)}
                   onFocus={onFetchTrainers}
-                  style={{ padding: '10px', width: '100%', border: '1px solid #ccc', borderRadius: '4px' }}
+                  style={inputStyle}
                 >
                   <option value="">Choose a trainer...</option>
                   {availableTrainers.map((trainer) => (
@@ -106,43 +148,51 @@ const LoginForms = ({
               </div>
               
               <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
-              <button onClick={onCreateUser} style={{ padding: '10px 20px', margin: '10px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                     style={inputStyle} />
+              <button onClick={onCreateUser} 
+                      style={{ ...buttonStyle, backgroundColor: '#28a745', color: 'white' }}>
                 Create Client Account
               </button>
             </div>
-          </>
+          </div>
         )}
       </div>
       
-      {/* Trainer Section - Right Side */}
-      <div style={{ flex: 1, textAlign: 'center', paddingLeft: '20px', minHeight: '400px' }}>
-        <h2 style={{ color: '#17a2b8' }}>Trainer Portal</h2>
+      {/* Trainer Section */}
+      <div style={{ 
+        textAlign: 'center', 
+        padding: '20px', 
+        backgroundColor: 'white',
+        borderRadius: '8px',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+        border: '2px solid #17a2b8'
+      }}>
+        <h2 style={{ color: '#17a2b8', fontSize: 'clamp(1.2rem, 3vw, 1.5rem)' }}>Trainer Portal</h2>
         
         {/* Trainer Login Form */}
         {showTrainerLogin && (
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#17a2b8', margin: 0 }}>Trainer Login</h3>
+              <h3 style={{ color: '#17a2b8', margin: 0, fontSize: '1.2rem' }}>Trainer Login</h3>
               <button onClick={onBackToWelcome}
-                      style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
                 ← Back
               </button>
             </div>
-            <p>Enter your credentials</p>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <p style={{ fontSize: '0.9rem', color: '#666' }}>Enter your credentials</p>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
               <input type="email" placeholder="Enter your email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="password" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <button onClick={() => onLogin(loginEmail, loginPassword, 'trainer')} disabled={loggingIn}
-                      style={{ padding: '10px 20px', margin: '10px', backgroundColor: '#17a2b8', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }} >
+                      style={{ ...buttonStyle, backgroundColor: '#17a2b8', color: 'white' }}>
                 {loggingIn ? 'Logging in...' : 'Login as Trainer'}
               </button>
               <button onClick={onShowPasswordReset}
-                      style={{ padding: '5px 10px', margin: '5px', backgroundColor: 'transparent', color: '#17a2b8', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
+                      style={{ ...buttonStyle, backgroundColor: 'transparent', color: '#17a2b8', textDecoration: 'underline', minHeight: '36px' }}>
                 Forgot Password?
               </button>
             </div>
@@ -151,30 +201,32 @@ const LoginForms = ({
         
         {/* New Trainer Form */}
         {showNewTrainer && (
-          <>
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#17a2b8', margin: 0 }}>Create New Trainer Account</h3>
+              <h3 style={{ color: '#17a2b8', margin: 0, fontSize: '1.2rem' }}>Create New Trainer Account</h3>
               <button onClick={onBackToWelcome}
-                      style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
                 ← Back
               </button>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <p style={{ fontSize: '0.9rem', color: '#666' }}>Create your trainer account</p>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
               <input type="text" placeholder="First Name" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="text" placeholder="Last Initial" value={lastInitial} onChange={(e) => setLastInitial(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="text" placeholder="Team Name" value={teamName} onChange={(e) => setTeamName(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
+                     style={inputStyle} />
               <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
-                     style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
-              <button onClick={onCreateUser} style={{ padding: '10px 20px', margin: '10px', backgroundColor: '#ffc107', color: 'black', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                     style={inputStyle} />
+              <button onClick={onCreateUser} 
+                      style={{ ...buttonStyle, backgroundColor: '#ffc107', color: 'black' }}>
                 Create Trainer Account
               </button>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>
