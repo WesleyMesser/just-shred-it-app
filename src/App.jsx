@@ -19,6 +19,8 @@ function App() {
   const [user, setUser] = useState(null);
   const [userRole, setUserRole] = useState(null);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   
   // UI state
   const [showWelcome, setShowWelcome] = useState(true);
@@ -38,6 +40,93 @@ function App() {
   const [trainerClients, setTrainerClients] = useState([]);
   const [selectedTrainerId, setSelectedTrainerId] = useState('');
   const [availableTrainers, setAvailableTrainers] = useState([]);
+
+  // Validation functions
+  const validateEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validatePassword = (password) => {
+    return password.length >= 6;
+  };
+
+  const validateName = (name) => {
+    return name.trim().length >= 2;
+  };
+
+  const validateFormData = (formType) => {
+    setError('');
+    
+    if (formType === 'newClient') {
+      if (!validateName(firstName)) {
+        setError('First name must be at least 2 characters long');
+        return false;
+      }
+      if (!validateName(lastInitial)) {
+        setError('Last initial must be at least 1 character long');
+        return false;
+      }
+      if (!validateName(teamName)) {
+        setError('Team name must be at least 2 characters long');
+        return false;
+      }
+      if (!validateEmail(email)) {
+        setError('Please enter a valid email address');
+        return false;
+      }
+      if (!validatePassword(password)) {
+        setError('Password must be at least 6 characters long');
+        return false;
+      }
+      if (!selectedTrainerId) {
+        setError('Please select a trainer');
+        return false;
+      }
+    } else if (formType === 'newTrainer') {
+      if (!validateName(firstName)) {
+        setError('First name must be at least 2 characters long');
+        return false;
+      }
+      if (!validateName(lastInitial)) {
+        setError('Last initial must be at least 1 character long');
+        return false;
+      }
+      if (!validateName(teamName)) {
+        setError('Team name must be at least 2 characters long');
+        return false;
+      }
+      if (!validateEmail(email)) {
+        setError('Please enter a valid email address');
+        return false;
+      }
+      if (!validatePassword(password)) {
+        setError('Password must be at least 6 characters long');
+        return false;
+      }
+    } else if (formType === 'login') {
+      if (!validateEmail(loginEmail)) {
+        setError('Please enter a valid email address');
+        return false;
+      }
+      if (!validatePassword(loginPassword)) {
+        setError('Password must be at least 6 characters long');
+        return false;
+      }
+    } else if (formType === 'reset') {
+      if (!validateEmail(recoveryEmailAddress)) {
+        setError('Please enter a valid email address');
+        return false;
+      }
+    }
+    
+    return true;
+  };
+
+  const clearMessages = () => {
+    setMessage('');
+    setError('');
+  };
   
   // Form data
   const [firstName, setFirstName] = useState('');
@@ -130,6 +219,16 @@ function App() {
   };
 
   const createUser = async () => {
+    clearMessages();
+    setIsLoading(true);
+    
+    // Validate form data
+    const formType = showNewTrainer ? 'newTrainer' : 'newClient';
+    if (!validateFormData(formType)) {
+      setIsLoading(false);
+      return;
+    }
+    
     setMessage('Creating account...');
     try {
       let userRole = 'client';
@@ -180,11 +279,36 @@ function App() {
       }, 3000);
       
     } catch (error) {
-      setMessage(`Error creating account: ${error.message}`);
+      console.error('Error creating account:', error);
+      let errorMessage = 'Error creating account. ';
+      
+      if (error.code === 'auth/email-already-in-use') {
+        errorMessage += 'This email is already registered. Please try logging in or use a different email.';
+      } else if (error.code === 'auth/weak-password') {
+        errorMessage += 'Password is too weak. Please choose a stronger password.';
+      } else if (error.code === 'auth/invalid-email') {
+        errorMessage += 'Please enter a valid email address.';
+      } else {
+        errorMessage += error.message;
+      }
+      
+      setError(errorMessage);
+      setMessage('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const loginUser = async (email, password, role) => {
+    clearMessages();
+    setIsLoading(true);
+    
+    // Validate form data
+    if (!validateFormData('login')) {
+      setIsLoading(false);
+      return;
+    }
+    
     setLoggingIn(true);
     setMessage(`Logging in as ${role}...`);
     
@@ -212,10 +336,27 @@ function App() {
         }
       }
     } catch (error) {
-      setMessage(`Login failed: ${error.message}`);
+      console.error('Login error:', error);
+      let errorMessage = 'Login failed. ';
+      
+      if (error.code === 'auth/user-not-found') {
+        errorMessage += 'No account found with this email address.';
+      } else if (error.code === 'auth/wrong-password') {
+        errorMessage += 'Incorrect password. Please try again.';
+      } else if (error.code === 'auth/invalid-email') {
+        errorMessage += 'Please enter a valid email address.';
+      } else if (error.code === 'auth/too-many-requests') {
+        errorMessage += 'Too many failed attempts. Please try again later.';
+      } else {
+        errorMessage += error.message;
+      }
+      
+      setError(errorMessage);
+      setMessage('');
+    } finally {
+      setLoggingIn(false);
+      setIsLoading(false);
     }
-    
-    setLoggingIn(false);
   };
 
   const logoutUser = async () => {
@@ -243,13 +384,38 @@ function App() {
   };
 
   const resetPassword = async () => {
+    clearMessages();
+    setIsLoading(true);
+    
+    // Validate form data
+    if (!validateFormData('reset')) {
+      setIsLoading(false);
+      return;
+    }
+    
     try {
       await sendPasswordResetEmail(auth, recoveryEmailAddress);
       setMessage('Password reset email sent! Check your inbox.');
       setRecoveryEmailAddress('');
       setShowPasswordReset(false);
     } catch (error) {
-      setMessage(`Error sending reset email: ${error.message}`);
+      console.error('Password reset error:', error);
+      let errorMessage = 'Error sending reset email. ';
+      
+      if (error.code === 'auth/user-not-found') {
+        errorMessage += 'No account found with this email address.';
+      } else if (error.code === 'auth/invalid-email') {
+        errorMessage += 'Please enter a valid email address.';
+      } else if (error.code === 'auth/too-many-requests') {
+        errorMessage += 'Too many reset attempts. Please try again later.';
+      } else {
+        errorMessage += error.message;
+      }
+      
+      setError(errorMessage);
+      setMessage('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -274,6 +440,24 @@ function App() {
 
   const submitDailyEntry = async () => {
     if (!user) return;
+    
+    clearMessages();
+    setIsLoading(true);
+    
+    // Validate daily entry
+    if (!dailyDate) {
+      setError('Please select a date for your entry.');
+      setIsLoading(false);
+      return;
+    }
+    
+    // Check if entry already exists for this date
+    const today = new Date().toISOString().split('T')[0];
+    if (dailyDate === today) {
+      setError('You can only submit one entry per day. Please select a different date.');
+      setIsLoading(false);
+      return;
+    }
     
     setMessage('Saving daily entry...');
     
@@ -322,7 +506,11 @@ function App() {
       }, 2000);
       
     } catch (error) {
-      setMessage(`Error saving daily entry: ${error.message}`);
+      console.error('Error saving daily entry:', error);
+      setError(`Error saving daily entry: ${error.message}`);
+      setMessage('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -485,6 +673,7 @@ function App() {
 
   // Navigation handlers
   const handleClientLogin = () => {
+    clearMessages();
     setShowClientLogin(true);
     setShowTrainerLogin(false);
     setShowNewClient(false);
@@ -492,6 +681,7 @@ function App() {
   };
 
   const handleTrainerLogin = () => {
+    clearMessages();
     setShowClientLogin(false);
     setShowTrainerLogin(true);
     setShowNewClient(false);
@@ -499,13 +689,16 @@ function App() {
   };
 
   const handleNewClient = () => {
+    clearMessages();
     setShowClientLogin(false);
     setShowTrainerLogin(false);
     setShowNewClient(true);
     setShowNewTrainer(false);
+    fetchAvailableTrainers();
   };
 
   const handleNewTrainer = () => {
+    clearMessages();
     setShowClientLogin(false);
     setShowTrainerLogin(false);
     setShowNewClient(false);
@@ -513,6 +706,7 @@ function App() {
   };
 
   const handleBackToWelcome = () => {
+    clearMessages();
     setShowClientLogin(false);
     setShowTrainerLogin(false);
     setShowNewClient(false);
@@ -580,6 +774,9 @@ function App() {
           recoveryEmailAddress={recoveryEmailAddress}
           setRecoveryEmailAddress={setRecoveryEmailAddress}
           loggingIn={loggingIn}
+          isLoading={isLoading}
+          message={message}
+          error={error}
           onLogin={loginUser}
           onCreateUser={createUser}
           onPasswordReset={resetPassword}
@@ -630,6 +827,9 @@ function App() {
           specialEvents={specialEvents}
           setSpecialEvents={setSpecialEvents}
           calculateDailyPoints={calculateDailyPoints}
+          isLoading={isLoading}
+          message={message}
+          error={error}
           onSubmit={() => { if (validateDailyEntry()) submitDailyEntry(); }}
           onBack={() => setShowDailyTracker(false)}
         />
@@ -698,6 +898,80 @@ function App() {
             </button>
           </div>
       </div>
+      )}
+
+      {/* Global Message and Error Display */}
+      {(message || error) && (
+        <div style={{ 
+          position: 'fixed', 
+          top: '20px', 
+          left: '50%', 
+          transform: 'translateX(-50%)', 
+          zIndex: 1000,
+          maxWidth: '500px',
+          width: '90%'
+        }}>
+          {message && (
+            <div style={{ 
+              backgroundColor: '#d4edda', 
+              color: '#155724', 
+              padding: '15px', 
+              borderRadius: '8px', 
+              border: '1px solid #c3e6cb',
+              marginBottom: '10px',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+            }}>
+              <strong>✅ {message}</strong>
+            </div>
+          )}
+          {error && (
+            <div style={{ 
+              backgroundColor: '#f8d7da', 
+              color: '#721c24', 
+              padding: '15px', 
+              borderRadius: '8px', 
+              border: '1px solid #f5c6cb',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+            }}>
+              <strong>❌ {error}</strong>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Loading Overlay */}
+      {isLoading && (
+        <div style={{ 
+          position: 'fixed', 
+          top: 0, 
+          left: 0, 
+          right: 0, 
+          bottom: 0, 
+          backgroundColor: 'rgba(0,0,0,0.5)', 
+          display: 'flex', 
+          justifyContent: 'center', 
+          alignItems: 'center', 
+          zIndex: 2000 
+        }}>
+          <div style={{ 
+            backgroundColor: 'white', 
+            padding: '30px', 
+            borderRadius: '8px', 
+            textAlign: 'center',
+            boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+          }}>
+            <div style={{ 
+              width: '40px', 
+              height: '40px', 
+              border: '4px solid #f3f3f3', 
+              borderTop: '4px solid #007bff', 
+              borderRadius: '50%', 
+              animation: 'spin 1s linear infinite',
+              margin: '0 auto 15px'
+            }}></div>
+            <p style={{ margin: 0, fontSize: '1.1rem', color: '#333' }}>Loading...</p>
+          </div>
+        </div>
       )}
     </div>
   );

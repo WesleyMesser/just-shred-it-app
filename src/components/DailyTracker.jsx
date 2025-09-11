@@ -12,6 +12,9 @@ const DailyTracker = ({
   weeklyBonus, setWeeklyBonus,
   specialEvents, setSpecialEvents,
   calculateDailyPoints,
+  isLoading,
+  message,
+  error,
   onSubmit,
   onBack
 }) => {
@@ -466,14 +469,14 @@ const DailyTracker = ({
         </div>
         
         {/* Submit Button */}
-        <button onClick={onSubmit}
+        <button onClick={onSubmit} disabled={isLoading}
                 style={{ 
                   padding: '15px 30px', 
-                  backgroundColor: '#007bff', 
+                  backgroundColor: isLoading ? '#6c757d' : '#007bff', 
                   color: 'white', 
                   border: 'none', 
                   borderRadius: '8px', 
-                  cursor: 'pointer', 
+                  cursor: isLoading ? 'not-allowed' : 'pointer', 
                   fontSize: '1.1rem', 
                   fontWeight: 'bold',
                   minHeight: '50px',
@@ -481,7 +484,7 @@ const DailyTracker = ({
                   boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
                   transition: 'all 0.2s ease'
                 }}>
-          ✅ Submit Daily Entry
+          {isLoading ? '⏳ Submitting...' : '✅ Submit Daily Entry'}
         </button>
       </div>
     </div>

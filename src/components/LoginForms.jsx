@@ -23,6 +23,9 @@ const LoginForms = ({
   recoveryEmailAddress,
   setRecoveryEmailAddress,
   loggingIn,
+  isLoading,
+  message,
+  error,
   onLogin,
   onCreateUser,
   onPasswordReset,
@@ -96,9 +99,14 @@ const LoginForms = ({
                      style={inputStyle} />
               <input type="password" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)}
                      style={inputStyle} />
-              <button onClick={() => onLogin(loginEmail, loginPassword, 'client')} disabled={loggingIn}
-                      style={{ ...buttonStyle, backgroundColor: '#007bff', color: 'white' }}>
-                {loggingIn ? 'Logging in...' : 'Login as Client'}
+              <button onClick={() => onLogin(loginEmail, loginPassword, 'client')} disabled={loggingIn || isLoading}
+                      style={{ 
+                        ...buttonStyle, 
+                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#007bff', 
+                        color: 'white',
+                        cursor: (loggingIn || isLoading) ? 'not-allowed' : 'pointer'
+                      }}>
+                {loggingIn || isLoading ? 'Logging in...' : 'Login as Client'}
               </button>
               <button onClick={onShowPasswordReset}
                       style={{ ...buttonStyle, backgroundColor: 'transparent', color: '#007bff', textDecoration: 'underline', minHeight: '36px' }}>
@@ -151,9 +159,14 @@ const LoginForms = ({
                      style={inputStyle} />
               <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
                      style={inputStyle} />
-              <button onClick={onCreateUser} 
-                      style={{ ...buttonStyle, backgroundColor: '#28a745', color: 'white' }}>
-                Create Client Account
+              <button onClick={onCreateUser} disabled={isLoading}
+                      style={{ 
+                        ...buttonStyle, 
+                        backgroundColor: isLoading ? '#6c757d' : '#28a745', 
+                        color: 'white',
+                        cursor: isLoading ? 'not-allowed' : 'pointer'
+                      }}>
+                {isLoading ? 'Creating Account...' : 'Create Client Account'}
               </button>
             </div>
           </div>
@@ -187,9 +200,14 @@ const LoginForms = ({
                      style={inputStyle} />
               <input type="password" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)}
                      style={inputStyle} />
-              <button onClick={() => onLogin(loginEmail, loginPassword, 'trainer')} disabled={loggingIn}
-                      style={{ ...buttonStyle, backgroundColor: '#17a2b8', color: 'white' }}>
-                {loggingIn ? 'Logging in...' : 'Login as Trainer'}
+              <button onClick={() => onLogin(loginEmail, loginPassword, 'trainer')} disabled={loggingIn || isLoading}
+                      style={{ 
+                        ...buttonStyle, 
+                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#17a2b8', 
+                        color: 'white',
+                        cursor: (loggingIn || isLoading) ? 'not-allowed' : 'pointer'
+                      }}>
+                {loggingIn || isLoading ? 'Logging in...' : 'Login as Trainer'}
               </button>
               <button onClick={onShowPasswordReset}
                       style={{ ...buttonStyle, backgroundColor: 'transparent', color: '#17a2b8', textDecoration: 'underline', minHeight: '36px' }}>
@@ -221,9 +239,14 @@ const LoginForms = ({
                      style={inputStyle} />
               <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
                      style={inputStyle} />
-              <button onClick={onCreateUser} 
-                      style={{ ...buttonStyle, backgroundColor: '#ffc107', color: 'black' }}>
-                Create Trainer Account
+              <button onClick={onCreateUser} disabled={isLoading}
+                      style={{ 
+                        ...buttonStyle, 
+                        backgroundColor: isLoading ? '#6c757d' : '#ffc107', 
+                        color: isLoading ? 'white' : 'black',
+                        cursor: isLoading ? 'not-allowed' : 'pointer'
+                      }}>
+                {isLoading ? 'Creating Account...' : 'Create Trainer Account'}
               </button>
             </div>
           </div>
