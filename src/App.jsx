@@ -195,6 +195,7 @@ function App() {
 
   // Functions
   const fetchAvailableTrainers = async () => {
+    setIsLoading(true);
     try {
       const usersRef = collection(db, 'users');
       const usersSnapshot = await getDocs(usersRef);
@@ -215,6 +216,9 @@ function App() {
       setAvailableTrainers(trainers);
     } catch (error) {
       console.error('Error fetching trainers:', error);
+      setError('Error loading available trainers');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -529,6 +533,8 @@ function App() {
   const fetchClientProgress = async () => {
     if (!user) return;
     
+    clearMessages();
+    setIsLoading(true);
     setMessage('Loading your progress...');
     
     try {
@@ -549,11 +555,17 @@ function App() {
       setMessage('');
       
     } catch (error) {
-      setMessage(`Error loading progress: ${error.message}`);
+      console.error('Error loading progress:', error);
+      setError(`Error loading progress: ${error.message}`);
+      setMessage('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const fetchTeamRankings = async () => {
+    clearMessages();
+    setIsLoading(true);
     setMessage('Loading team rankings...');
     
     try {
@@ -587,13 +599,19 @@ function App() {
       setMessage('');
       
     } catch (error) {
-      setMessage(`Error loading team rankings: ${error.message}`);
+      console.error('Error loading team rankings:', error);
+      setError(`Error loading team rankings: ${error.message}`);
+      setMessage('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const fetchTrainerClients = async () => {
     if (!user) return;
     
+    clearMessages();
+    setIsLoading(true);
     setMessage('Loading your clients...');
     
     try {
@@ -627,13 +645,19 @@ function App() {
       setMessage('');
       
     } catch (error) {
-      setMessage(`Error loading clients: ${error.message}`);
+      console.error('Error loading clients:', error);
+      setError(`Error loading clients: ${error.message}`);
+      setMessage('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const fetchTeamProgress = async () => {
     if (!user) return;
     
+    clearMessages();
+    setIsLoading(true);
     setMessage('Loading team progress...');
     
     try {
@@ -667,7 +691,11 @@ function App() {
       setMessage('');
       
     } catch (error) {
-      setMessage(`Error loading team progress: ${error.message}`);
+      console.error('Error loading team progress:', error);
+      setError(`Error loading team progress: ${error.message}`);
+      setMessage('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
