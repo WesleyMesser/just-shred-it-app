@@ -36,6 +36,17 @@ const LoginForms = ({
   availableTrainers,
   onFetchTrainers
 }) => {
+  // Detect if we're on desktop
+  const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
+  
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 1024);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
   
   // Mobile-friendly input styles
   const inputStyle = {
@@ -67,20 +78,20 @@ const LoginForms = ({
   return (
     <div style={{ 
       display: 'grid', 
-      gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-      gap: '20px', 
-      margin: '20px 0',
+      gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(320px, 1fr))', 
+      gap: isDesktop ? '40px' : '20px', 
+      margin: isDesktop ? '40px 0' : '20px 0',
       padding: '0 20px',
-      maxWidth: '1200px',
+      maxWidth: isDesktop ? '1400px' : '1200px',
       margin: '20px auto'
     }}>
       {/* Client Side */}
       <div style={{ 
         textAlign: 'center', 
-        padding: '20px', 
-          backgroundColor: '#b376f5',
-        borderRadius: '8px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+        padding: isDesktop ? '30px' : '20px', 
+        backgroundColor: '#b376f5',
+        borderRadius: '12px',
+        boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
         border: '2px solid #007bff'
       }}>
         <h2 style={{ color: '#007bff', fontSize: 'clamp(1.2rem, 3vw, 1.5rem)' }}>Client Portal</h2>
@@ -178,10 +189,10 @@ const LoginForms = ({
       {/* Trainer Section */}
       <div style={{ 
         textAlign: 'center', 
-        padding: '20px', 
-          backgroundColor: '#b376f5',
-        borderRadius: '8px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+        padding: isDesktop ? '30px' : '20px', 
+        backgroundColor: '#b376f5',
+        borderRadius: '12px',
+        boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
         border: '2px solid #17a2b8'
       }}>
         <h2 style={{ color: '#17a2b8', fontSize: 'clamp(1.2rem, 3vw, 1.5rem)' }}>Trainer Portal</h2>

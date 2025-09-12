@@ -1,8 +1,24 @@
 import React from 'react';
 
 const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer }) => {
+  // Detect if we're on desktop
+  const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
+  
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 1024);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
-    <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+    <div style={{ 
+      padding: isDesktop ? '40px 20px' : '20px', 
+      maxWidth: isDesktop ? '1400px' : '1200px', 
+      margin: '0 auto' 
+    }}>
       <div style={{ textAlign: 'center', margin: '20px 0' }}>
         <h2 style={{ fontSize: 'clamp(1.5rem, 4vw, 2rem)', marginBottom: '10px' }}>Welcome to Just Shred It!</h2>
         <p style={{ fontSize: 'clamp(1rem, 3vw, 1.2rem)', color: '#ffffff', fontWeight: 'bold', textShadow: '1px 1px 2px rgba(0,0,0,0.3)' }}>Select an option below to get started</p>
@@ -11,19 +27,23 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
       {/* Navigation Buttons - Responsive Grid */}
       <div style={{ 
         display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-        gap: '20px', 
-        margin: '20px 0',
-        padding: '0 10px'
+        gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(280px, 1fr))', 
+        gap: isDesktop ? '40px' : '20px', 
+        margin: isDesktop ? '40px 0' : '20px 0',
+        padding: '0 10px',
+        maxWidth: isDesktop ? '1000px' : 'none',
+        marginLeft: 'auto',
+        marginRight: 'auto'
       }}>
         {/* Client Side Buttons */}
         <div style={{ 
           textAlign: 'center', 
-          padding: '20px', 
+          padding: isDesktop ? '30px' : '20px', 
           backgroundColor: '#b376f5',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-          border: '2px solid #6f42c1'
+          borderRadius: '12px',
+          boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+          border: '2px solid #6f42c1',
+          transition: 'transform 0.2s ease, box-shadow 0.2s ease'
         }}>
           <h3 style={{ color: '#6f42c1', marginBottom: '20px', fontSize: '1.3rem' }}>Client Portal</h3>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
@@ -63,11 +83,12 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
         {/* Trainer Side Buttons */}
         <div style={{ 
           textAlign: 'center', 
-          padding: '20px', 
+          padding: isDesktop ? '30px' : '20px', 
           backgroundColor: '#b376f5',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-          border: '2px solid #8e44ad'
+          borderRadius: '12px',
+          boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+          border: '2px solid #8e44ad',
+          transition: 'transform 0.2s ease, box-shadow 0.2s ease'
         }}>
           <h3 style={{ color: '#8e44ad', marginBottom: '20px', fontSize: '1.3rem' }}>Trainer Portal</h3>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
