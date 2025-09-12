@@ -23,7 +23,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   
   // Minimum loading time utility
-  const MIN_LOADING_TIME = 800; // 800ms minimum loading time
+  const MIN_LOADING_TIME = 1200; // 1200ms minimum loading time for better UX
   const loadingStartTime = useRef(null);
   
   const setLoadingWithMinimumTime = (loading) => {
@@ -34,7 +34,7 @@ function App() {
       const elapsed = Date.now() - loadingStartTime.current;
       const remainingTime = Math.max(0, MIN_LOADING_TIME - elapsed);
       
-      // Wait for the remaining minimum time, or immediately if already past minimum
+      // Always wait for the full minimum time, or the actual operation time if longer
       setTimeout(() => {
         setIsLoading(false);
       }, remainingTime);
