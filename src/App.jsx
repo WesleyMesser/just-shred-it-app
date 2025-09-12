@@ -1292,29 +1292,96 @@ function App() {
           left: 0, 
           right: 0, 
           bottom: 0, 
-          backgroundColor: 'rgba(111, 66, 193, 0.3)', 
+          background: 'linear-gradient(135deg, rgba(179, 118, 245, 0.9), rgba(142, 68, 173, 0.9))', 
           display: 'flex', 
           justifyContent: 'center', 
           alignItems: 'center', 
-          zIndex: 2000 
+          zIndex: 2000,
+          backdropFilter: 'blur(10px)'
         }}>
           <div style={{ 
-            backgroundColor: '#b376f5', 
-            padding: '30px', 
-            borderRadius: '8px', 
+            background: 'white', 
+            padding: '40px', 
+            borderRadius: '20px', 
             textAlign: 'center',
-            boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+            boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
+            border: '1px solid rgba(255,255,255,0.2)',
+            minWidth: '280px'
           }}>
-            <div style={{ 
-              width: '40px', 
-              height: '40px', 
-              border: '4px solid #f3f3f3', 
-              borderTop: '4px solid #6f42c1', 
-              borderRadius: '50%', 
-              animation: 'spin 1s linear infinite',
-              margin: '0 auto 15px'
-            }}></div>
-            <p style={{ margin: 0, fontSize: '1.1rem', color: '#333' }}>Loading...</p>
+            {/* Modern Pulse Animation */}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginBottom: '20px'
+            }}>
+              <div style={{
+                width: '60px',
+                height: '60px',
+                background: 'linear-gradient(135deg, #6f42c1, #b376f5)',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                animation: 'pulse 1.5s ease-in-out infinite',
+                boxShadow: '0 8px 16px rgba(111, 66, 193, 0.3)'
+              }}>
+                <div style={{
+                  width: '20px',
+                  height: '20px',
+                  background: 'white',
+                  borderRadius: '50%',
+                  animation: 'bounce 1s ease-in-out infinite'
+                }}></div>
+              </div>
+            </div>
+            
+            <h3 style={{ 
+              margin: '0 0 8px 0', 
+              fontSize: '1.2rem', 
+              color: '#2d3748',
+              fontWeight: '600'
+            }}>
+              Just Shred It
+            </h3>
+            <p style={{ 
+              margin: 0, 
+              fontSize: '1rem', 
+              color: '#718096',
+              fontWeight: '400'
+            }}>
+              Loading your data...
+            </p>
+            
+            {/* Progress Dots */}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'center',
+              gap: '6px',
+              marginTop: '16px'
+            }}>
+              <div style={{
+                width: '8px',
+                height: '8px',
+                background: '#6f42c1',
+                borderRadius: '50%',
+                animation: 'wave 1.4s ease-in-out infinite'
+              }}></div>
+              <div style={{
+                width: '8px',
+                height: '8px',
+                background: '#6f42c1',
+                borderRadius: '50%',
+                animation: 'wave 1.4s ease-in-out infinite 0.2s'
+              }}></div>
+              <div style={{
+                width: '8px',
+                height: '8px',
+                background: '#6f42c1',
+                borderRadius: '50%',
+                animation: 'wave 1.4s ease-in-out infinite 0.4s'
+              }}></div>
+            </div>
           </div>
         </div>
       )}

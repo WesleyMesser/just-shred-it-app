@@ -476,9 +476,19 @@ const LoginForms = ({
               }
             }}
           >
-            {isLoading || loggingIn ? 'Processing...' : 
-             showPasswordReset ? 'Send Reset Email' :
-             isLoginForm ? 'Sign In' : 'Create Account'}
+{isLoading || loggingIn ? (
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                <div style={{
+                  width: '16px',
+                  height: '16px',
+                  border: '2px solid rgba(255,255,255,0.3)',
+                  borderTop: '2px solid white',
+                  borderRadius: '50%',
+                  animation: 'spin 1s linear infinite'
+                }}></div>
+                Processing...
+              </div>
+            ) : showPasswordReset ? 'Send Reset Email' : isLoginForm ? 'Sign In' : 'Create Account'}
           </button>
 
           {/* Forgot password link (login forms only) */}
