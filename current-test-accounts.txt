@@ -1,0 +1,58 @@
+JUST SHRED IT - CURRENT TEST ACCOUNTS
+=====================================
+
+TRAINERS (Password: 000000)
+---------------------------
+1. Jake Smith - jake.smith@email.com
+2. Rachel Green - rachel.green@email.com
+3. Marcus Johnson - marcus.johnson@email.com
+4. Samantha Lee - samantha.lee@email.com
+5. Tyler Wilson - tyler.wilson@email.com
+
+CLIENTS (Password: 000000)
+-------------------------
+1. Sarah Johnson - sarah.johnson@email.com
+2. Mike Chen - mike.chen@email.com
+3. Emma Rodriguez - emma.rodriguez@email.com
+4. David Kim - david.kim@email.com
+5. Lisa Thompson - lisa.thompson@email.com
+6. James Wilson - james.wilson@email.com
+7. Maria Garcia - maria.garcia@email.com
+8. Alex Brown - alex.brown@email.com
+9. Jessica Davis - jessica.davis@email.com
+10. Ryan Miller - ryan.miller@email.com
+11. Ashley Taylor - ashley.taylor@email.com
+12. Chris Anderson - chris.anderson@email.com
+13. Nicole White - nicole.white@email.com
+14. Kevin Martinez - kevin.martinez@email.com
+15. Amanda Clark - amanda.clark@email.com
+
+ADDITIONAL TEST ACCOUNTS (Password: 000000)
+------------------------------------------
+16. Test User - test@test.com (Client)
+
+QUICK TESTING TIPS:
+==================
+- All passwords are: 000000
+- Clients have 6 weeks of realistic daily habit data
+- Trainers are assigned to specific clients
+- Each client has varied performance patterns (weekdays vs weekends)
+- Special events and bonuses are included in the data
+
+FEATURES TO TEST:
+================
+CLIENT FEATURES:
+- Daily Tracker (submit new entries)
+- My Progress (view 6 weeks of history)
+- Team Rankings (see leaderboard)
+
+TRAINER FEATURES:
+- My Clients (view assigned clients)
+- Team Progress (analytics and trends)
+
+NOTES:
+======
+- All accounts have realistic daily habit tracking data
+- Data includes varied satiety scores, workout types, and special events
+- Perfect for testing all app functionality
+- Safe development environment - no real personal data

@@ -41,6 +41,91 @@ function App() {
     }
   };
 
+  // Background music state
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [musicVolume, setMusicVolume] = useState(0.15); // Low volume for background
+  const audioContextRef = useRef(null);
+  const musicNodesRef = useRef([]);
+
+  // Lofi Jazz Background Music
+  const playLofiJazz = () => {
+    try {
+      if (audioContextRef.current) return; // Already playing
+      
+      audioContextRef.current = new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = audioContextRef.current;
+      
+      // Lofi jazz chord progression: Am7 - Dm7 - Gm7 - C7
+      const chords = [
+        [220, 261.63, 311.13, 392], // Am7 (A, C, Eb, G)
+        [293.66, 349.23, 415.30, 523.25], // Dm7 (D, F, Ab, C)
+        [196, 233.08, 277.18, 349.23], // Gm7 (G, Bb, D, F)
+        [261.63, 329.63, 392, 493.88] // C7 (C, E, G, Bb)
+      ];
+      
+      let currentChordIndex = 0;
+      
+      const playChord = () => {
+        const chord = chords[currentChordIndex];
+        const chordNodes = [];
+        
+        // Play each note in the chord
+        chord.forEach((freq, index) => {
+          const oscillator = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+          
+          oscillator.connect(gainNode);
+          gainNode.connect(ctx.destination);
+          
+          // Lofi sound - use triangle wave for softer tone
+          oscillator.type = 'triangle';
+          oscillator.frequency.setValueAtTime(freq, ctx.currentTime);
+          
+          // Add some detuning for lofi character
+          const detune = (Math.random() - 0.5) * 10; // ±5 cents
+          oscillator.detune.setValueAtTime(detune, ctx.currentTime);
+          
+          // Soft attack and release
+          gainNode.gain.setValueAtTime(0, ctx.currentTime);
+          gainNode.gain.linearRampToValueAtTime(musicVolume * 0.3, ctx.currentTime + 0.1);
+          gainNode.gain.linearRampToValueAtTime(musicVolume * 0.2, ctx.currentTime + 1.9);
+          gainNode.gain.linearRampToValueAtTime(0, ctx.currentTime + 2);
+          
+          oscillator.start(ctx.currentTime);
+          oscillator.stop(ctx.currentTime + 2);
+          
+          chordNodes.push({ oscillator, gainNode });
+        });
+        
+        musicNodesRef.current.push(...chordNodes);
+        currentChordIndex = (currentChordIndex + 1) % chords.length;
+      };
+      
+      // Start the chord progression (4 beats per chord)
+      const playLoop = () => {
+        if (!audioContextRef.current) return;
+        
+        playChord();
+        setTimeout(playLoop, 2000); // 2 seconds per chord
+      };
+      
+      playLoop();
+      setIsMusicPlaying(true);
+      
+    } catch (error) {
+      console.log('Background music not supported');
+    }
+  };
+
+  const stopLofiJazz = () => {
+    if (audioContextRef.current) {
+      audioContextRef.current.close();
+      audioContextRef.current = null;
+    }
+    musicNodesRef.current = [];
+    setIsMusicPlaying(false);
+  };
+
   // Sound effects utility
   const playSound = (type) => {
     try {
@@ -898,6 +983,23 @@ function App() {
     setShowTeamProgress(false);
   };
 
+  // Start music when user logs in
+  useEffect(() => {
+    if (user && !isMusicPlaying) {
+      // Small delay to let the login animation finish
+      setTimeout(() => {
+        playLofiJazz();
+      }, 2000);
+    }
+  }, [user, isMusicPlaying]);
+
+  // Cleanup music when user logs out
+  useEffect(() => {
+    if (!user && isMusicPlaying) {
+      stopLofiJazz();
+    }
+  }, [user, isMusicPlaying]);
+
   // Debug logging
   console.log('Render state:', {
     user: user ? 'logged in' : 'not logged in',
@@ -945,6 +1047,33 @@ function App() {
           justifyContent: 'space-between',
           alignItems: 'center'
         }}>
+          {/* Music Control */}
+          {user && (
+            <button
+              onClick={isMusicPlaying ? stopLofiJazz : playLofiJazz}
+              style={{
+                background: 'linear-gradient(135deg, #b376f5, #6f42c1)',
+                border: 'none',
+                borderRadius: '50%',
+                width: '50px',
+                height: '50px',
+                color: 'white',
+                fontSize: '20px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+                transition: 'transform 0.2s ease',
+                marginRight: '20px'
+              }}
+              onMouseOver={(e) => e.target.style.transform = 'scale(1.1)'}
+              onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
+              title={isMusicPlaying ? 'Stop Background Music' : 'Play Background Music'}
+            >
+              {isMusicPlaying ? '🎵' : '🎶'}
+            </button>
+          )}
           <h1 style={{ 
             margin: 0,
             fontSize: isDesktop ? '2rem' : 'clamp(1.5rem, 4vw, 2.5rem)',
