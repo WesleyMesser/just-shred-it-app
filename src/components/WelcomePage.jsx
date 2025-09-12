@@ -15,9 +15,10 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
 
   return (
     <div style={{ 
-      padding: isDesktop ? '40px 20px' : '20px', 
-      maxWidth: isDesktop ? '1400px' : '1200px', 
-      margin: '0 auto' 
+      padding: isDesktop ? '40px 60px' : '20px', 
+      maxWidth: isDesktop ? '1600px' : '1200px', 
+      margin: '0 auto',
+      width: isDesktop ? '95%' : '100%'
     }}>
       <div style={{ textAlign: 'center', margin: '20px 0' }}>
         <h2 style={{ fontSize: 'clamp(1.5rem, 4vw, 2rem)', marginBottom: '10px' }}>Welcome to Just Shred It!</h2>
@@ -28,10 +29,10 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
       <div style={{ 
         display: 'grid', 
         gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(280px, 1fr))', 
-        gap: isDesktop ? '40px' : '20px', 
+        gap: isDesktop ? '60px' : '20px', 
         margin: isDesktop ? '40px 0' : '20px 0',
         padding: '0 10px',
-        maxWidth: isDesktop ? '1000px' : 'none',
+        maxWidth: isDesktop ? '1200px' : 'none',
         marginLeft: 'auto',
         marginRight: 'auto'
       }}>

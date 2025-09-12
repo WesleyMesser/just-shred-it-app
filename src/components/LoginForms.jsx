@@ -53,7 +53,7 @@ const LoginForms = ({
     padding: '12px',
     margin: '8px 0',
     width: '100%',
-    maxWidth: '300px',
+    maxWidth: isDesktop ? '400px' : '300px',
     border: '1px solid #ccc',
     borderRadius: '6px',
     fontSize: '16px', // Prevents zoom on iOS
@@ -79,11 +79,12 @@ const LoginForms = ({
     <div style={{ 
       display: 'grid', 
       gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(320px, 1fr))', 
-      gap: isDesktop ? '40px' : '20px', 
+      gap: isDesktop ? '60px' : '20px', 
       margin: isDesktop ? '40px 0' : '20px 0',
-      padding: '0 20px',
-      maxWidth: isDesktop ? '1400px' : '1200px',
-      margin: '20px auto'
+      padding: isDesktop ? '0 60px' : '0 20px',
+      maxWidth: isDesktop ? '1600px' : '1200px',
+      margin: '20px auto',
+      width: isDesktop ? '95%' : '100%'
     }}>
       {/* Client Side */}
       <div style={{ 
