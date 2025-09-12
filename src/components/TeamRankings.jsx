@@ -1,6 +1,18 @@
 import React from 'react';
 
 const TeamRankings = ({ teamData, onBack }) => {
+  // Detect if we're on desktop
+  const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
+  
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 1024);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   // Calculate rankings and statistics
   const calculateRankings = () => {
     if (!teamData || teamData.length === 0) return [];
@@ -49,7 +61,20 @@ const TeamRankings = ({ teamData, onBack }) => {
   const rankings = calculateRankings();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #ffc107', borderRadius: '8px', backgroundColor: '#b376f5', color: 'white' }}>
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      margin: '20px 0', 
+      padding: isDesktop ? '30px' : '20px', 
+      border: '2px solid #ffc107', 
+      borderRadius: '12px', 
+      backgroundColor: '#b376f5', 
+      color: 'white',
+      maxWidth: isDesktop ? '1200px' : '100%',
+      marginLeft: 'auto',
+      marginRight: 'auto'
+    }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
         <h2 style={{ color: '#ffc107', margin: 0 }}>Team Rankings</h2>
         <button onClick={onBack}

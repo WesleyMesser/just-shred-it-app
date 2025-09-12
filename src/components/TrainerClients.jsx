@@ -1,6 +1,18 @@
 import React from 'react';
 
 const TrainerClients = ({ clients, onBack }) => {
+  // Detect if we're on desktop
+  const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
+  
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 1024);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   // Calculate client statistics
   const calculateClientStats = (client) => {
     const totalPoints = client.entries.reduce((sum, entry) => sum + entry.totalPoints, 0);
@@ -52,7 +64,20 @@ const TrainerClients = ({ clients, onBack }) => {
   clientsWithStats.sort((a, b) => b.stats.totalPoints - a.stats.totalPoints);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #1e3a2e', borderRadius: '8px', backgroundColor: '#b376f5', color: 'white' }}>
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      margin: '20px 0', 
+      padding: isDesktop ? '30px' : '20px', 
+      border: '2px solid #1e3a2e', 
+      borderRadius: '12px', 
+      backgroundColor: '#b376f5', 
+      color: 'white',
+      maxWidth: isDesktop ? '1200px' : '100%',
+      marginLeft: 'auto',
+      marginRight: 'auto'
+    }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
         <h2 style={{ color: '#a8d5ba', margin: 0 }}>My Clients</h2>
         <button onClick={onBack}

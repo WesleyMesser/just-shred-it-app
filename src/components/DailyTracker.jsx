@@ -18,18 +18,30 @@ const DailyTracker = ({
   onSubmit,
   onBack
 }) => {
+  // Detect if we're on desktop
+  const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
+  
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 1024);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <div style={{ 
       display: 'flex', 
       flexDirection: 'column', 
       alignItems: 'center', 
       margin: '20px auto', 
-      padding: '30px', 
+      padding: isDesktop ? '40px' : '30px', 
       border: '2px solid #6f42c1', 
       borderRadius: '12px', 
       backgroundColor: '#b376f5', 
       color: 'white',
-      maxWidth: '800px',
+      maxWidth: isDesktop ? '1000px' : '800px',
       width: '100%',
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
     }}>
@@ -81,10 +93,10 @@ const DailyTracker = ({
       {/* Form Container */}
       <div style={{ 
         width: '100%', 
-        maxWidth: '600px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '25px'
+        maxWidth: isDesktop ? '900px' : '600px',
+        display: 'grid',
+        gridTemplateColumns: isDesktop ? '1fr 1fr' : '1fr',
+        gap: isDesktop ? '40px' : '25px'
       }}>
         {/* Date */}
         <div style={{ 
