@@ -1,8 +1,33 @@
 import React from 'react';
 
 const ClientProgress = ({ entries, onBack }) => {
+  // Detect if we're on desktop
+  const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
+  
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 1024);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #17a2b8', borderRadius: '8px', backgroundColor: '#b376f5', color: 'white' }}>
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      margin: '20px 0', 
+      padding: isDesktop ? '30px' : '20px', 
+      border: '2px solid #17a2b8', 
+      borderRadius: '12px', 
+      backgroundColor: '#b376f5', 
+      color: 'white',
+      maxWidth: isDesktop ? '1200px' : '100%',
+      marginLeft: 'auto',
+      marginRight: 'auto'
+    }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
         <h2 style={{ color: '#17a2b8', margin: 0 }}>Your Progress</h2>
         <button onClick={onBack}
@@ -19,7 +44,13 @@ const ClientProgress = ({ entries, onBack }) => {
       ) : (
         <div style={{ width: '100%', maxWidth: '1000px' }}>
           {/* Summary Stats */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '30px' }}>
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: isDesktop ? 'repeat(4, 1fr)' : 'repeat(auto-fit, minmax(200px, 1fr))', 
+            gap: isDesktop ? '30px' : '20px', 
+            marginBottom: isDesktop ? '40px' : '30px',
+            width: '100%'
+          }}>
             <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
               <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Total Entries</h3>
               <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>{entries.length}</p>
@@ -45,7 +76,12 @@ const ClientProgress = ({ entries, onBack }) => {
           </div>
 
           {/* Entries Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(300px, 1fr))', 
+            gap: isDesktop ? '30px' : '20px',
+            width: '100%'
+          }}>
             {entries.map((entry) => (
               <div key={entry.id} style={{ border: '1px solid #ddd', borderRadius: '8px', padding: '15px', backgroundColor: 'white', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>

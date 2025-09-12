@@ -753,19 +753,145 @@ function App() {
     showNewTrainer
   });
 
+  // Detect if we're on desktop (screen width > 1024px)
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth > 1024);
+  
+  useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 1024);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#b376f5' }}>
-      <h1 style={{ 
-        textAlign: 'center', 
-        padding: '20px', 
-        margin: '0', 
+    <div style={{ 
+      minHeight: '100vh', 
+      backgroundColor: '#b376f5',
+      display: 'flex',
+      flexDirection: 'column'
+    }}>
+      {/* Header */}
+      <header style={{ 
         backgroundColor: '#6f42c1', 
         color: 'white',
-        fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
-        fontWeight: 'bold'
+        padding: isDesktop ? '20px 40px' : '20px',
+        boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 100
       }}>
-        Just Shred It
-      </h1>
+        <div style={{
+          maxWidth: '1400px',
+          margin: '0 auto',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}>
+          <h1 style={{ 
+            margin: 0,
+            fontSize: isDesktop ? '2rem' : 'clamp(1.5rem, 4vw, 2.5rem)',
+            fontWeight: 'bold'
+          }}>
+            Just Shred It
+          </h1>
+          
+          {/* Desktop navigation */}
+          {isDesktop && user && (
+            <nav style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+              {userRole === 'client' && (
+                <>
+                  <button onClick={() => setShowDailyTracker(true)}
+                          style={{
+                            padding: '10px 20px',
+                            backgroundColor: '#8e44ad',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                          }}>
+                    📊 Daily Tracker
+                  </button>
+                  <button onClick={fetchClientProgress}
+                          style={{
+                            padding: '10px 20px',
+                            backgroundColor: '#17a2b8',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                          }}>
+                    📈 My Progress
+                  </button>
+                  <button onClick={fetchTeamRankings}
+                          style={{
+                            padding: '10px 20px',
+                            backgroundColor: '#ffc107',
+                            color: '#2c3e50',
+                            border: 'none',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                          }}>
+                    🏆 Rankings
+                  </button>
+                </>
+              )}
+              
+              {userRole === 'trainer' && (
+                <>
+                  <button onClick={fetchTrainerClients}
+                          style={{
+                            padding: '10px 20px',
+                            backgroundColor: '#28a745',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                          }}>
+                    👥 My Clients
+                  </button>
+                  <button onClick={fetchTeamProgress}
+                          style={{
+                            padding: '10px 20px',
+                            backgroundColor: '#f7dc6f',
+                            color: '#2c3e50',
+                            border: 'none',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                          }}>
+                    📊 Team Progress
+                  </button>
+                </>
+              )}
+              
+              <button onClick={logoutUser}
+                      style={{
+                        padding: '10px 20px',
+                        backgroundColor: '#dc3545',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '6px',
+                        cursor: 'pointer',
+                        fontSize: '14px',
+                        fontWeight: 'bold'
+                      }}>
+                🚪 Logout
+              </button>
+            </nav>
+          )}
+      </div>
+      </header>
       
       {/* Show welcome page when not logged in and no specific form is showing */}
       {!user && !showClientLogin && !showTrainerLogin && !showNewClient && !showNewTrainer && (
@@ -818,18 +944,166 @@ function App() {
       )}
 
       {/* Show dashboard when logged in and showDashboard is true */}
-      {user && showDashboard && (
-        <Dashboard
-          user={user}
-          userRole={userRole}
-          onStartDailyTracker={() => setShowDailyTracker(true)}
-          onViewProgress={fetchClientProgress}
-          onViewClients={fetchTrainerClients}
-          onTeamRankings={fetchTeamRankings}
-          onTeamProgress={fetchTeamProgress}
-          onLogout={logoutUser}
-        />
-      )}
+      {/* Main content area */}
+      <main style={{
+        flex: 1,
+        display: 'flex',
+        maxWidth: '1400px',
+        margin: '0 auto',
+        width: '100%',
+        padding: isDesktop ? '20px' : '10px'
+      }}>
+        {/* Desktop sidebar */}
+        {isDesktop && user && (
+          <aside style={{
+            width: '250px',
+            backgroundColor: '#8e44ad',
+            borderRadius: '12px',
+            padding: '20px',
+            marginRight: '20px',
+            height: 'fit-content',
+            position: 'sticky',
+            top: '100px'
+          }}>
+            <h3 style={{ 
+              color: 'white', 
+              marginBottom: '20px', 
+              fontSize: '18px',
+              textAlign: 'center'
+            }}>
+              {userRole === 'client' ? 'Client Menu' : 'Trainer Menu'}
+            </h3>
+            
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {userRole === 'client' && (
+                <>
+                  <button onClick={() => setShowDailyTracker(true)}
+                          style={{
+                            padding: '12px 16px',
+                            backgroundColor: showDailyTracker ? '#6f42c1' : 'transparent',
+                            color: 'white',
+                            border: '1px solid white',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            textAlign: 'left',
+                            transition: 'all 0.2s'
+                          }}>
+                    📊 Daily Tracker
+                  </button>
+                  <button onClick={fetchClientProgress}
+                          style={{
+                            padding: '12px 16px',
+                            backgroundColor: showClientProgress ? '#6f42c1' : 'transparent',
+                            color: 'white',
+                            border: '1px solid white',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            textAlign: 'left',
+                            transition: 'all 0.2s'
+                          }}>
+                    📈 My Progress
+                  </button>
+                  <button onClick={fetchTeamRankings}
+                          style={{
+                            padding: '12px 16px',
+                            backgroundColor: showTeamRankings ? '#6f42c1' : 'transparent',
+                            color: 'white',
+                            border: '1px solid white',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            textAlign: 'left',
+                            transition: 'all 0.2s'
+                          }}>
+                    🏆 Rankings
+                  </button>
+                </>
+              )}
+              
+              {userRole === 'trainer' && (
+                <>
+                  <button onClick={fetchTrainerClients}
+                          style={{
+                            padding: '12px 16px',
+                            backgroundColor: showTrainerClients ? '#6f42c1' : 'transparent',
+                            color: 'white',
+                            border: '1px solid white',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            textAlign: 'left',
+                            transition: 'all 0.2s'
+                          }}>
+                    👥 My Clients
+                  </button>
+                  <button onClick={fetchTeamProgress}
+                          style={{
+                            padding: '12px 16px',
+                            backgroundColor: showTeamProgress ? '#6f42c1' : 'transparent',
+                            color: 'white',
+                            border: '1px solid white',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            textAlign: 'left',
+                            transition: 'all 0.2s'
+                          }}>
+                    📊 Team Progress
+        </button>
+                </>
+              )}
+            </div>
+          </aside>
+        )}
+        
+        {/* Main content */}
+        <div style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
+          {/* Show dashboard when logged in (mobile only) */}
+          {user && showDashboard && !isDesktop && (
+            <Dashboard
+              user={user}
+              userRole={userRole}
+              onStartDailyTracker={() => setShowDailyTracker(true)}
+              onViewProgress={fetchClientProgress}
+              onViewClients={fetchTrainerClients}
+              onTeamRankings={fetchTeamRankings}
+              onTeamProgress={fetchTeamProgress}
+              onLogout={logoutUser}
+            />
+          )}
+          
+          {/* Desktop welcome message */}
+          {user && isDesktop && (
+            <div style={{
+              backgroundColor: '#f8f4ff',
+              borderRadius: '12px',
+              padding: '30px',
+              marginBottom: '20px',
+              textAlign: 'center',
+              border: '2px solid #6f42c1'
+            }}>
+              <h2 style={{ 
+                color: '#6f42c1', 
+                marginBottom: '10px',
+                fontSize: '24px'
+              }}>
+                Welcome back, {user.email}!
+              </h2>
+              <p style={{ 
+                color: '#666',
+                fontSize: '16px',
+                margin: 0
+              }}>
+                You're logged in as a <strong>{userRole}</strong>. Use the navigation above or sidebar to get started.
+              </p>
+            </div>
+          )}
 
       {/* Show daily tracker when logged in as client and showDailyTracker is true */}
       {user && userRole === 'client' && showDailyTracker && (
@@ -927,6 +1201,8 @@ function App() {
           </div>
       </div>
       )}
+        </div>
+      </main>
 
       {/* Global Message and Error Display */}
       {(message || error) && (
