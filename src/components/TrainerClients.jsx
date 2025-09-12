@@ -52,9 +52,9 @@ const TrainerClients = ({ clients, onBack }) => {
   clientsWithStats.sort((a, b) => b.stats.totalPoints - a.stats.totalPoints);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #28a745', borderRadius: '8px', backgroundColor: '#b376f5', color: 'white' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #1e3a2e', borderRadius: '8px', backgroundColor: '#b376f5', color: 'white' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
-        <h2 style={{ color: '#28a745', margin: 0 }}>My Clients</h2>
+        <h2 style={{ color: '#a8d5ba', margin: 0 }}>My Clients</h2>
         <button onClick={onBack}
                 style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
           ← Back to Dashboard
@@ -70,25 +70,25 @@ const TrainerClients = ({ clients, onBack }) => {
         <div style={{ width: '100%', maxWidth: '1200px' }}>
           {/* Summary Stats */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-            <div style={{ backgroundColor: '#d4edda', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Total Clients</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#155724', margin: 0 }}>{clientsWithStats.length}</p>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Total Clients</h3>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>{clientsWithStats.length}</p>
             </div>
-            <div style={{ backgroundColor: '#d4edda', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Total Points</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#155724', margin: 0 }}>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Total Points</h3>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>
                 {clientsWithStats.reduce((sum, client) => sum + client.stats.totalPoints, 0)}
               </p>
             </div>
-            <div style={{ backgroundColor: '#d4edda', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Most Active</h3>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Most Active</h3>
               <p style={{ fontSize: '18px', fontWeight: 'bold', color: '#155724', margin: 0 }}>
                 {clientsWithStats[0]?.firstName || 'N/A'}
               </p>
             </div>
-            <div style={{ backgroundColor: '#d4edda', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Avg Points/Client</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#155724', margin: 0 }}>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Avg Points/Client</h3>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>
                 {Math.round(clientsWithStats.reduce((sum, client) => sum + client.stats.totalPoints, 0) / clientsWithStats.length) || 0}
               </p>
             </div>
