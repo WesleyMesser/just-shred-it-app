@@ -91,7 +91,7 @@ const TeamProgress = ({ teamData, onBack }) => {
   const stats = calculateTeamStats();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #6f42c1', borderRadius: '8px', backgroundColor: '#f8f4ff', color: 'black' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #6f42c1', borderRadius: '8px', backgroundColor: '#b376f5', color: 'white' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
         <h2 style={{ color: '#6f42c1', margin: 0 }}>Team Progress Overview</h2>
         <button onClick={onBack}

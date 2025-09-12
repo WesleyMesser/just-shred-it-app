@@ -49,7 +49,7 @@ const TeamRankings = ({ teamData, onBack }) => {
   const rankings = calculateRankings();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #ffc107', borderRadius: '8px', backgroundColor: '#f8f4ff', color: 'black' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #ffc107', borderRadius: '8px', backgroundColor: '#b376f5', color: 'white' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
         <h2 style={{ color: '#ffc107', margin: 0 }}>Team Rankings</h2>
         <button onClick={onBack}
@@ -100,7 +100,7 @@ const TeamRankings = ({ teamData, onBack }) => {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8f4ff' }}>
+                  <tr style={{ backgroundColor: '#b376f5' }}>
                     <th style={{ padding: '12px', textAlign: 'left', borderBottom: '1px solid #dee2e6', fontWeight: 'bold' }}>Rank</th>
                     <th style={{ padding: '12px', textAlign: 'left', borderBottom: '1px solid #dee2e6', fontWeight: 'bold' }}>Name</th>
                     <th style={{ padding: '12px', textAlign: 'left', borderBottom: '1px solid #dee2e6', fontWeight: 'bold' }}>Team</th>

@@ -10,8 +10,8 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
       padding: '15px', 
       border: '2px solid #6f42c1', 
       borderRadius: '12px', 
-      backgroundColor: '#f8f4ff',
-      color: 'black', 
+      backgroundColor: '#b376f5',
+      color: 'white', 
       maxWidth: '800px',
       width: '95%',
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)'

@@ -88,7 +88,7 @@ const DailyTracker = ({
       }}>
         {/* Date */}
         <div style={{ 
-          backgroundColor: '#f8f4ff', 
+          backgroundColor: '#b376f5', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -115,7 +115,7 @@ const DailyTracker = ({
       
         {/* Satiety Scale */}
         <div style={{ 
-          backgroundColor: '#f8f4ff', 
+          backgroundColor: '#b376f5', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -155,7 +155,7 @@ const DailyTracker = ({
       
         {/* Daily Habits */}
         <div style={{ 
-          backgroundColor: '#f8f4ff', 
+          backgroundColor: '#b376f5', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -174,7 +174,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -190,7 +190,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -206,7 +206,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -222,7 +222,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -237,7 +237,7 @@ const DailyTracker = ({
       
         {/* Workout Section */}
         <div style={{ 
-          backgroundColor: '#f8f4ff', 
+          backgroundColor: '#b376f5', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -274,7 +274,7 @@ const DailyTracker = ({
               gap: '12px', 
               marginTop: '15px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -289,7 +289,7 @@ const DailyTracker = ({
       
         {/* Weekly Bonus */}
         <div style={{ 
-          backgroundColor: '#f8f4ff', 
+          backgroundColor: '#b376f5', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -328,7 +328,7 @@ const DailyTracker = ({
 
         {/* Special Events */}
         <div style={{ 
-          backgroundColor: '#f8f4ff', 
+          backgroundColor: '#b376f5', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -349,7 +349,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -369,7 +369,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -389,7 +389,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -409,7 +409,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -429,7 +429,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: '#f8f4ff',
+              backgroundColor: '#b376f5',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
