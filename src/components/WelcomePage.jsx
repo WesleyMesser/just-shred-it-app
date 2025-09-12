@@ -5,7 +5,7 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
     <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{ textAlign: 'center', margin: '20px 0' }}>
         <h2 style={{ fontSize: 'clamp(1.5rem, 4vw, 2rem)', marginBottom: '10px' }}>Welcome to Just Shred It!</h2>
-        <p style={{ fontSize: 'clamp(1rem, 3vw, 1.2rem)', color: '#666' }}>Select an option below to get started</p>
+        <p style={{ fontSize: 'clamp(1rem, 3vw, 1.2rem)', color: '#ffffff', fontWeight: 'bold', textShadow: '1px 1px 2px rgba(0,0,0,0.3)' }}>Select an option below to get started</p>
       </div>
 
       {/* Navigation Buttons - Responsive Grid */}
