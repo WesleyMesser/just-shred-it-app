@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "git:add": "git add .",
+    "git:commit": "git commit -m",
+    "git:save": "git add . && git commit -m",
+    "git:status": "git status",
+    "git:push": "git push"
   },
   "dependencies": {
     "firebase": "^12.0.0",
