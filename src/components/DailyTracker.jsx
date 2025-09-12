@@ -1,7 +1,12 @@
 import React from 'react';
 
 const DailyTracker = ({ 
-  dailyDate, setDailyDate,
+  onSubmitDailyEntry, 
+  onBack, 
+  isLoading,
+  dailyPoints,
+  message,
+  error,
   satiety, setSatiety,
   water, setWater,
   fruitsVeggies, setFruitsVeggies,
@@ -10,13 +15,7 @@ const DailyTracker = ({
   workout, setWorkout,
   extraWorkout, setExtraWorkout,
   weeklyBonus, setWeeklyBonus,
-  specialEvents, setSpecialEvents,
-  calculateDailyPoints,
-  isLoading,
-  message,
-  error,
-  onSubmit,
-  onBack
+  specialEvents, setSpecialEvents
 }) => {
   // Detect if we're on desktop
   const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
@@ -30,474 +29,279 @@ const DailyTracker = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  return (
-    <div style={{ 
-      display: 'flex', 
-      flexDirection: 'column', 
-      alignItems: 'center', 
-      margin: '20px auto', 
-      padding: isDesktop ? '40px' : '30px', 
-      border: '2px solid #6f42c1', 
-      borderRadius: '12px', 
-      backgroundColor: '#b376f5', 
-      color: 'white',
-      maxWidth: isDesktop ? '1000px' : '800px',
-      width: '100%',
-      boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-    }}>
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center',
-        width: '100%', 
-        marginBottom: '25px',
-        flexWrap: 'wrap',
-        gap: '10px'
-      }}>
-        <h2 style={{ 
-          color: '#6f42c1', 
-          margin: 0, 
-          fontSize: 'clamp(1.3rem, 4vw, 1.8rem)',
-          fontWeight: 'bold'
-        }}>
-          SHRED Daily Habit Tracker
-        </h2>
-        <button onClick={onBack}
-                style={{ 
-                  padding: '10px 20px', 
-                  backgroundColor: '#6c757d', 
-                  color: 'white', 
-                  border: 'none', 
-                  borderRadius: '6px', 
-                  cursor: 'pointer',
-                  fontSize: '1rem',
-                  fontWeight: 'bold',
-                  minHeight: '44px',
-                  whiteSpace: 'nowrap'
-                }}>
-          ← Back to Dashboard
-        </button>
-      </div>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmitDailyEntry();
+  };
 
-      <p style={{ 
-        textAlign: 'center', 
-        marginBottom: '30px', 
-        fontSize: '1.1rem',
-        color: '#666',
-        lineHeight: '1.5',
-        maxWidth: '600px'
+  const habitItems = [
+    { label: 'Satiety (1-10)', value: satiety, setter: setSatiety, emoji: '🍽️', description: 'Rate your fullness after meals' },
+    { label: 'Water Intake (cups)', value: water, setter: setWater, emoji: '💧', description: 'How many cups of water today?' },
+    { label: 'Fruits & Vegetables', value: fruitsVeggies, setter: setFruitsVeggies, emoji: '🥗', description: 'Servings of fruits and vegetables' },
+    { label: 'Nutrition Choice', value: nutritionChoice, setter: setNutritionChoice, emoji: '🥑', description: 'Healthy food choices made' },
+    { label: 'Rejuvenation (1-10)', value: rejuvenation, setter: setRejuvenation, emoji: '😌', description: 'Rate your rest and recovery' },
+    { label: 'Workout', value: workout, setter: setWorkout, emoji: '🏋️', description: 'Main workout completed' },
+    { label: 'Extra Workout', value: extraWorkout, setter: setExtraWorkout, emoji: '💪', description: 'Additional exercise session' },
+    { label: 'Weekly Bonus', value: weeklyBonus, setter: setWeeklyBonus, emoji: '⭐', description: 'Weekly challenge completed' },
+    { label: 'Special Events', value: specialEvents, setter: setSpecialEvents, emoji: '🎉', description: 'Special activities or events' }
+  ];
+
+  return (
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #b376f5 0%, #8e44ad 100%)',
+      padding: isDesktop ? '60px 40px' : '40px 20px'
+    }}>
+      <div style={{
+        maxWidth: isDesktop ? '1000px' : '800px',
+        margin: '0 auto'
       }}>
-        Log your daily points here each day. Be consistent! Points will be updated weekly to our group contest so you can see where you rank.
-      </p>
-      
-      {/* Form Container */}
-      <div style={{ 
-        width: '100%', 
-        maxWidth: isDesktop ? '900px' : '600px',
-        display: 'grid',
-        gridTemplateColumns: isDesktop ? '1fr 1fr' : '1fr',
-        gap: isDesktop ? '40px' : '25px'
-      }}>
-        {/* Date */}
-        <div style={{ 
-          backgroundColor: '#b376f5', 
-          padding: '20px', 
-          borderRadius: '8px',
-          border: '1px solid #e9ecef'
+        {/* Header */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '40px'
         }}>
-          <label style={{ 
-            display: 'block', 
-            marginBottom: '10px', 
-            fontWeight: 'bold',
-            fontSize: '1.1rem',
-            color: '#333'
-          }}>
-            📅 Date
-          </label>
-          <input type="date" value={dailyDate} onChange={(e) => setDailyDate(e.target.value)}
-                 style={{ 
-                   padding: '12px', 
-                   border: '2px solid #6f42c1', 
-                   borderRadius: '6px', 
-                   width: '100%',
-                   fontSize: '1rem',
-                   minHeight: '44px'
-                 }} />
-        </div>
-      
-        {/* Satiety Scale */}
-        <div style={{ 
-          backgroundColor: '#b376f5', 
-          padding: '20px', 
-          borderRadius: '8px',
-          border: '1px solid #e9ecef'
-        }}>
-          <label style={{ 
-            display: 'block', 
-            marginBottom: '15px', 
-            fontWeight: 'bold',
-            fontSize: '1.1rem',
-            color: '#333',
-            textAlign: 'center'
-          }}>
-            🍽️ Satiety - Stayed within 3 to 6 on the hunger-satiety scale (30 points)
-          </label>
-          <select value={satiety} onChange={(e) => setSatiety(Number(e.target.value))} 
-                  style={{ 
-                    padding: '12px', 
-                    border: '2px solid #6f42c1', 
-                    borderRadius: '6px', 
-                    width: '100%',
-                    fontSize: '1rem',
-                    minHeight: '44px',
-                    backgroundColor: '#b376f5'
-                  }}>
-          <option value={1}>1. Dizzy/Shaky</option>
-          <option value={2}>2. Irritable/Headache</option>
-          <option value={3}>3. Growling stomach</option>
-          <option value={4}>4. 1st signs of hunger</option>
-          <option value={5}>5. Physically full</option>
-          <option value={6}>6. Satisfied</option>
-          <option value={7}>7. Slightly uncomfortable/tired</option>
-          <option value={8}>8. Need to unbutton pants fullness</option>
-          <option value={9}>9. Thanksgiving full</option>
-          <option value={10}>10. Feeling sick</option>
-        </select>
-      </div>
-      
-        {/* Daily Habits */}
-        <div style={{ 
-          backgroundColor: '#b376f5', 
-          padding: '20px', 
-          borderRadius: '8px',
-          border: '1px solid #e9ecef'
-        }}>
-          <h3 style={{ 
-            margin: '0 0 20px 0', 
-            color: '#333', 
-            fontSize: '1.2rem',
-            textAlign: 'center'
-          }}>
-            📋 Daily Habits
-          </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input type="checkbox" checked={water} onChange={(e) => setWater(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
-              <span><strong>💧 Water</strong> - Drank at least 64 ounces of water (30 points)</span>
-            </label>
-            
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input type="checkbox" checked={fruitsVeggies} onChange={(e) => setFruitsVeggies(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
-              <span><strong>🥕 Fruits & Vegetables</strong> - Ate at least 6 servings (30 points)</span>
-            </label>
-            
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input type="checkbox" checked={nutritionChoice} onChange={(e) => setNutritionChoice(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
-              <span><strong>🥗 Nutrition Choice</strong> - Made a good nutritional choice (20 points)</span>
-            </label>
-            
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input type="checkbox" checked={rejuvenation} onChange={(e) => setRejuvenation(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
-              <span><strong>🧘 Rejuvenation</strong> - Meditation or mindfulness (20 points)</span>
-            </label>
-          </div>
-        </div>
-      
-        {/* Workout Section */}
-        <div style={{ 
-          backgroundColor: '#b376f5', 
-          padding: '20px', 
-          borderRadius: '8px',
-          border: '1px solid #e9ecef'
-        }}>
-          <label style={{ 
-            display: 'block', 
-            marginBottom: '15px', 
-            fontWeight: 'bold',
-            fontSize: '1.1rem',
-            color: '#333',
-            textAlign: 'center'
-          }}>
-            💪 Workout Completed
-          </label>
-          <select value={workout} onChange={(e) => setWorkout(e.target.value)} 
-                  style={{ 
-                    padding: '12px', 
-                    border: '2px solid #6f42c1', 
-                    borderRadius: '6px', 
-                    width: '100%',
-                    fontSize: '1rem',
-                    minHeight: '44px',
-                    backgroundColor: '#b376f5'
-                  }}>
-            <option value="none">No workout</option>
-            <option value="team">Team workout (40 points)</option>
-            <option value="other">Other workout (20 points)</option>
-          </select>
-          
-          {workout === 'team' && (
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px', 
-              marginTop: '15px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input type="checkbox" checked={extraWorkout} onChange={(e) => setExtraWorkout(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
-              <span><strong>Extra workout</strong> on team workout day (10 points)</span>
-            </label>
-          )}
-        </div>
-      
-        {/* Weekly Bonus */}
-        <div style={{ 
-          backgroundColor: '#b376f5', 
-          padding: '20px', 
-          borderRadius: '8px',
-          border: '1px solid #e9ecef'
-        }}>
-          <label style={{ 
-            display: 'block', 
-            marginBottom: '15px', 
-            fontWeight: 'bold',
-            fontSize: '1.1rem',
-            color: '#333',
-            textAlign: 'center'
-          }}>
-            🏆 Weekly Bonus Challenge
-          </label>
-          <select
-            value={weeklyBonus}
-            onChange={(e) => setWeeklyBonus(e.target.value)}
+          <button
+            onClick={onBack}
             style={{
-              padding: '12px',
-              border: '2px solid #6f42c1',
-              borderRadius: '6px',
-              width: '100%',
+              background: 'rgba(255,255,255,0.2)',
+              border: 'none',
+              borderRadius: '12px',
+              padding: '12px 20px',
+              color: 'white',
               fontSize: '1rem',
-              minHeight: '44px',
-              backgroundColor: '#fefeff'
+              fontWeight: '600',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              backdropFilter: 'blur(10px)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.3)';
+              e.currentTarget.style.transform = 'translateX(-4px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.2)';
+              e.currentTarget.style.transform = 'translateX(0)';
             }}
           >
-            <option value="">Select weekly bonus...</option>
-            <option value="yoga">Week 1: Yoga/Pilates/Tai Chi class (20 points)</option>
-            <option value="affirmation">Week 2: Positive affirmation activity (30 points)</option>
-            <option value="new_food">Week 3: Try new healthy food/recipe (10 points)</option>
-            <option value="group_fitness">Week 4: Group fitness class (15 points)</option>
-            <option value="social_media_fast">Week 5: Social media fast (15 points)</option>
-          </select>
-        </div>
-
-        {/* Special Events */}
-        <div style={{ 
-          backgroundColor: '#b376f5', 
-          padding: '20px', 
-          borderRadius: '8px',
-          border: '1px solid #e9ecef'
-        }}>
-          <label style={{ 
-            display: 'block', 
-            marginBottom: '20px', 
-            fontWeight: 'bold',
-            fontSize: '1.1rem',
-            color: '#333',
-            textAlign: 'center'
-          }}>
-            🎉 Special Events (One-time bonuses)
-          </label>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
+            ← Back to Dashboard
+          </button>
+          
+          <div style={{ textAlign: 'center', flex: 1 }}>
+            <h1 style={{
+              fontSize: isDesktop ? '2.5rem' : '2rem',
+              fontWeight: '700',
+              color: 'white',
+              margin: '0',
+              textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
             }}>
-              <input
-                type="checkbox"
-                checked={specialEvents.kickoff}
-                onChange={(e) => setSpecialEvents({...specialEvents, kickoff: e.target.checked})}
-                style={{ transform: 'scale(1.3)', accentColor: '#007bff' }}
-              />
-              <span><strong>Kick off</strong> (20 points)</span>
-            </label>
-            
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
+              Daily Habit Tracker
+            </h1>
+            <p style={{
+              fontSize: '1rem',
+              color: 'rgba(255,255,255,0.9)',
+              margin: '8px 0 0 0'
             }}>
-              <input
-                type="checkbox"
-                checked={specialEvents.sleepLecture}
-                onChange={(e) => setSpecialEvents({...specialEvents, sleepLecture: e.target.checked})}
-                style={{ transform: 'scale(1.3)', accentColor: '#007bff' }}
-              />
-              <span><strong>Sleep Lecture</strong> 1/30/25 (25 points)</span>
-            </label>
-            
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input
-                type="checkbox"
-                checked={specialEvents.nutritionLecture}
-                onChange={(e) => setSpecialEvents({...specialEvents, nutritionLecture: e.target.checked})}
-                style={{ transform: 'scale(1.3)', accentColor: '#007bff' }}
-              />
-              <span><strong>Nutrition Lecture</strong> with Jake (50 points)</span>
-            </label>
-            
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input
-                type="checkbox"
-                checked={specialEvents.acupunctureLecture}
-                onChange={(e) => setSpecialEvents({...specialEvents, acupunctureLecture: e.target.checked})}
-                style={{ transform: 'scale(1.3)', accentColor: '#007bff' }}
-              />
-              <span><strong>Acupuncture lecture</strong> February 13th (25 points)</span>
-            </label>
-            
-            <label style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              padding: '12px',
-              backgroundColor: '#b376f5',
-              borderRadius: '6px',
-              border: '1px solid #dee2e6',
-              cursor: 'pointer',
-              fontSize: '1rem'
-            }}>
-              <input
-                type="checkbox"
-                checked={specialEvents.meditationWorkshop}
-                onChange={(e) => setSpecialEvents({...specialEvents, meditationWorkshop: e.target.checked})}
-                style={{ transform: 'scale(1.3)', accentColor: '#007bff' }}
-              />
-              <span><strong>Intro to Meditation Workshop</strong> (50 points)</span>
-            </label>
+              Log your daily habits and earn points
+            </p>
           </div>
         </div>
 
         {/* Points Display */}
-        <div style={{ 
-          marginBottom: '25px', 
-          padding: '20px', 
-          backgroundColor: '#f3e8ff', 
-          borderRadius: '8px',
-          border: '2px solid #6f42c1',
-          textAlign: 'center'
-        }}>
-          <h3 style={{ 
-            color: '#6f42c1', 
-            margin: '0 0 10px 0',
-            fontSize: '1.5rem',
-            fontWeight: 'bold'
+        {dailyPoints > 0 && (
+          <div style={{
+            background: 'rgba(255,255,255,0.95)',
+            borderRadius: '16px',
+            padding: '24px',
+            marginBottom: '30px',
+            textAlign: 'center',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+            backdropFilter: 'blur(10px)'
           }}>
-            🎯 Total Points: {calculateDailyPoints()}
-          </h3>
-          <p style={{ color: '#155724', margin: 0, fontSize: '1rem' }}>
-            Great job tracking your habits!
-          </p>
-        </div>
-        
-        {/* Submit Button */}
-        <button onClick={onSubmit} disabled={isLoading}
-                style={{ 
-                  padding: '15px 30px', 
-                  backgroundColor: isLoading ? '#6c757d' : '#6f42c1', 
-                  color: 'white', 
-                  border: 'none', 
-                  borderRadius: '8px', 
-                  cursor: isLoading ? 'not-allowed' : 'pointer', 
-                  fontSize: '1.1rem', 
-                  fontWeight: 'bold',
-                  minHeight: '50px',
-                  width: '100%',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-                  transition: 'all 0.2s ease'
+            <div style={{
+              fontSize: '2rem',
+              fontWeight: '700',
+              color: '#6f42c1',
+              marginBottom: '8px'
+            }}>
+              🎯 {dailyPoints} Points
+            </div>
+            <p style={{
+              fontSize: '1rem',
+              color: '#718096',
+              margin: '0'
+            }}>
+              Great job on your daily habits!
+            </p>
+          </div>
+        )}
+
+        {/* Messages */}
+        {(message || error) && (
+          <div style={{
+            background: error ? 'rgba(254, 215, 215, 0.95)' : 'rgba(198, 246, 213, 0.95)',
+            color: error ? '#c53030' : '#2f855a',
+            padding: '16px 24px',
+            borderRadius: '12px',
+            marginBottom: '30px',
+            border: `1px solid ${error ? '#feb2b2' : '#9ae6b4'}`,
+            backdropFilter: 'blur(10px)'
+          }}>
+            {error || message}
+          </div>
+        )}
+
+        {/* Main Form Card */}
+        <div style={{
+          background: 'white',
+          borderRadius: '20px',
+          padding: isDesktop ? '40px' : '30px',
+          boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
+          marginBottom: '30px'
+        }}>
+          <form onSubmit={handleSubmit}>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : '1fr',
+              gap: isDesktop ? '30px' : '20px'
+            }}>
+              {habitItems.map((item, index) => (
+                <div key={item.label} style={{
+                  background: '#f8fafc',
+                  borderRadius: '12px',
+                  padding: '20px',
+                  border: '1px solid #e2e8f0'
                 }}>
-          {isLoading ? '⏳ Submitting...' : '✅ Submit Daily Entry'}
-        </button>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    marginBottom: '12px'
+                  }}>
+                    <span style={{
+                      fontSize: '1.5rem',
+                      marginRight: '12px'
+                    }}>
+                      {item.emoji}
+                    </span>
+                    <div>
+                      <label style={{
+                        display: 'block',
+                        fontSize: '1rem',
+                        fontWeight: '600',
+                        color: '#2d3748',
+                        marginBottom: '4px'
+                      }}>
+                        {item.label}
+                      </label>
+                      <p style={{
+                        fontSize: '0.85rem',
+                        color: '#718096',
+                        margin: '0',
+                        lineHeight: '1.4'
+                      }}>
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <input
+                    type="number"
+                    value={item.value}
+                    onChange={(e) => item.setter(e.target.value)}
+                    min="0"
+                    max="10"
+                    style={{
+                      width: '100%',
+                      padding: '12px 16px',
+                      border: '2px solid #e2e8f0',
+                      borderRadius: '8px',
+                      fontSize: '1rem',
+                      transition: 'border-color 0.2s ease',
+                      boxSizing: 'border-box'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = '#6f42c1'}
+                    onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Submit Button */}
+            <div style={{
+              marginTop: '40px',
+              textAlign: 'center'
+            }}>
+              <button
+                type="submit"
+                disabled={isLoading}
+                style={{
+                  background: 'linear-gradient(135deg, #6f42c1, #b376f5)',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '16px 48px',
+                  fontSize: '1.1rem',
+                  fontWeight: '600',
+                  cursor: isLoading ? 'not-allowed' : 'pointer',
+                  transition: 'all 0.2s ease',
+                  opacity: isLoading ? 0.7 : 1,
+                  boxShadow: '0 4px 12px rgba(111, 66, 193, 0.3)',
+                  minWidth: '200px'
+                }}
+                onMouseEnter={(e) => {
+                  if (!isLoading) {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 6px 16px rgba(111, 66, 193, 0.4)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isLoading) {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(111, 66, 193, 0.3)';
+                  }
+                }}
+              >
+                {isLoading ? 'Submitting...' : 'Submit Daily Entry'}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Tips Card */}
+        <div style={{
+          background: 'rgba(255,255,255,0.95)',
+          borderRadius: '16px',
+          padding: '24px',
+          backdropFilter: 'blur(10px)'
+        }}>
+          <h3 style={{
+            fontSize: '1.2rem',
+            fontWeight: '600',
+            color: '#2d3748',
+            margin: '0 0 16px 0',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}>
+            💡 Tips for Success
+          </h3>
+          <ul style={{
+            margin: '0',
+            paddingLeft: '20px',
+            color: '#4a5568',
+            lineHeight: '1.6'
+          }}>
+            <li>Be honest with your ratings - this helps track real progress</li>
+            <li>Try to log your habits at the same time each day</li>
+            <li>Small consistent actions lead to big results</li>
+            <li>Celebrate your wins, no matter how small!</li>
+          </ul>
+        </div>
       </div>
     </div>
   );

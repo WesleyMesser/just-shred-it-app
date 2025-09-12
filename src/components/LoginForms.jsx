@@ -169,7 +169,14 @@ const LoginForms = ({
         )}
 
         {/* Forms */}
-        <form onSubmit={isLoginForm ? onLogin : onCreateUser} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          if (isLoginForm) {
+            onLogin(isLoginForm ? loginEmail : email, isLoginForm ? loginPassword : password, formInfo.type);
+          } else {
+            onCreateUser();
+          }
+        }} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Email field (all forms) */}
           <div>
             <label style={{
@@ -440,7 +447,8 @@ const LoginForms = ({
 
           {/* Submit button */}
           <button
-            type="submit"
+            type={showPasswordReset ? 'button' : 'submit'}
+            onClick={showPasswordReset ? () => onPasswordReset(recoveryEmailAddress) : undefined}
             disabled={isLoading || loggingIn}
             style={{
               background: isClientForm ? 'linear-gradient(135deg, #6f42c1, #b376f5)' : 'linear-gradient(135deg, #8e44ad, #b376f5)',
