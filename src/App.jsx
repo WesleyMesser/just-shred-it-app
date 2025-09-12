@@ -742,6 +742,71 @@ function App() {
     setShowPasswordReset(false);
   };
 
+  // Dashboard navigation handlers with radio-style behavior
+  const handleDailyTracker = () => {
+    clearMessages();
+    setShowDashboard(false);
+    setShowDailyTracker(true);
+    setShowClientProgress(false);
+    setShowTeamRankings(false);
+    setShowTrainerClients(false);
+    setShowTeamProgress(false);
+  };
+
+  const handleClientProgress = () => {
+    clearMessages();
+    setShowDashboard(false);
+    setShowDailyTracker(false);
+    setShowClientProgress(true);
+    setShowTeamRankings(false);
+    setShowTrainerClients(false);
+    setShowTeamProgress(false);
+    fetchClientProgress();
+  };
+
+  const handleTeamRankings = () => {
+    clearMessages();
+    setShowDashboard(false);
+    setShowDailyTracker(false);
+    setShowClientProgress(false);
+    setShowTeamRankings(true);
+    setShowTrainerClients(false);
+    setShowTeamProgress(false);
+    fetchTeamRankings();
+  };
+
+  const handleTrainerClients = () => {
+    clearMessages();
+    setShowDashboard(false);
+    setShowDailyTracker(false);
+    setShowClientProgress(false);
+    setShowTeamRankings(false);
+    setShowTrainerClients(true);
+    setShowTeamProgress(false);
+    fetchTrainerClients();
+  };
+
+  const handleTeamProgress = () => {
+    clearMessages();
+    setShowDashboard(false);
+    setShowDailyTracker(false);
+    setShowClientProgress(false);
+    setShowTeamRankings(false);
+    setShowTrainerClients(false);
+    setShowTeamProgress(true);
+    fetchTeamProgress();
+  };
+
+  const handleBackToDashboard = () => {
+    clearMessages();
+    setShowDashboard(true);
+    setShowDailyTracker(false);
+    setShowClientProgress(false);
+    setShowTeamRankings(false);
+    setShowTrainerClients(false);
+    setShowTeamProgress(false);
+  };
+
   // Debug logging
   console.log('Render state:', {
     user: user ? 'logged in' : 'not logged in',
@@ -802,7 +867,7 @@ function App() {
             <nav style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
               {userRole === 'client' && (
                 <>
-                  <button onClick={() => setShowDailyTracker(true)}
+                  <button onClick={handleDailyTracker}
                           style={{
                             padding: '10px 20px',
                             backgroundColor: '#8e44ad',
@@ -815,7 +880,7 @@ function App() {
                           }}>
                     📊 Daily Tracker
                   </button>
-                  <button onClick={fetchClientProgress}
+                  <button onClick={handleClientProgress}
                           style={{
                             padding: '10px 20px',
                             backgroundColor: '#17a2b8',
@@ -828,7 +893,7 @@ function App() {
                           }}>
                     📈 My Progress
                   </button>
-                  <button onClick={fetchTeamRankings}
+                  <button onClick={handleTeamRankings}
                           style={{
                             padding: '10px 20px',
                             backgroundColor: '#ffc107',
@@ -846,7 +911,7 @@ function App() {
               
               {userRole === 'trainer' && (
                 <>
-                  <button onClick={fetchTrainerClients}
+                  <button onClick={handleTrainerClients}
                           style={{
                             padding: '10px 20px',
                             backgroundColor: '#28a745',
@@ -859,7 +924,7 @@ function App() {
                           }}>
                     👥 My Clients
                   </button>
-                  <button onClick={fetchTeamProgress}
+                  <button onClick={handleTeamProgress}
                           style={{
                             padding: '10px 20px',
                             backgroundColor: '#f7dc6f',
@@ -1069,11 +1134,11 @@ function App() {
             <Dashboard
               user={user}
               userRole={userRole}
-              onStartDailyTracker={() => setShowDailyTracker(true)}
-              onViewProgress={fetchClientProgress}
-              onViewClients={fetchTrainerClients}
-              onTeamRankings={fetchTeamRankings}
-              onTeamProgress={fetchTeamProgress}
+              onDailyTracker={handleDailyTracker}
+              onClientProgress={handleClientProgress}
+              onTeamRankings={handleTeamRankings}
+              onTrainerClients={handleTrainerClients}
+              onTeamProgress={handleTeamProgress}
               onLogout={logoutUser}
             />
           )}
@@ -1133,15 +1198,15 @@ function App() {
           message={message}
           error={error}
           onSubmit={() => { if (validateDailyEntry()) submitDailyEntry(); }}
-          onBack={() => setShowDailyTracker(false)}
+          onBack={handleBackToDashboard}
         />
       )}
 
       {/* Show client progress when logged in as client and showClientProgress is true */}
       {user && userRole === 'client' && showClientProgress && (
         <ClientProgress
-          entries={clientEntries}
-          onBack={() => setShowClientProgress(false)}
+          clientEntries={clientEntries}
+          onBack={handleBackToDashboard}
         />
       )}
 
@@ -1149,15 +1214,15 @@ function App() {
       {user && userRole === 'client' && showTeamRankings && (
         <TeamRankings
           teamData={teamData}
-          onBack={() => setShowTeamRankings(false)}
+          onBack={handleBackToDashboard}
         />
       )}
 
       {/* Show trainer clients when logged in as trainer and showTrainerClients is true */}
       {user && userRole === 'trainer' && showTrainerClients && (
         <TrainerClients
-          clients={trainerClients}
-          onBack={() => setShowTrainerClients(false)}
+          trainerClients={trainerClients}
+          onBack={handleBackToDashboard}
         />
       )}
 
@@ -1165,7 +1230,7 @@ function App() {
       {user && userRole === 'trainer' && showTeamProgress && (
         <TeamProgress
           teamData={teamData}
-          onBack={() => setShowTeamProgress(false)}
+          onBack={handleBackToDashboard}
         />
       )}
 
