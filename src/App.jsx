@@ -904,7 +904,7 @@ function App() {
       )}
 
       {/* Show login forms when not logged in and any form is showing */}
-      {!user && (showClientLogin || showTrainerLogin || showNewClient || showNewTrainer) && (
+      {!user && (showClientLogin || showTrainerLogin || showNewClient || showNewTrainer || showPasswordReset) && (
         <LoginForms
           showClientLogin={showClientLogin}
           showTrainerLogin={showTrainerLogin}
@@ -1177,30 +1177,6 @@ function App() {
         </p>
       )}
 
-      {/* Password Reset Form - Only show when not logged in */}
-      {!user && showPasswordReset && (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', maxWidth: '400px', marginBottom: '15px' }}>
-            <h3 style={{ color: '#dc3545', margin: 0 }}>Reset Password</h3>
-            <button onClick={handleBackToWelcome}
-                    style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-              ← Back
-            </button>
-          </div>
-          <input type="email" placeholder="Enter your email for password reset" value={recoveryEmailAddress} onChange={(e) => setRecoveryEmailAddress(e.target.value)}
-                 style={{ padding: '10px', margin: '10px', width: '250px', border: '1px solid #ccc', borderRadius: '4px' }} />
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <button onClick={resetPassword}
-                    style={{ padding: '10px 20px', margin: '10px', backgroundColor: '#dc3545', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-              Send Reset Email
-            </button>
-            <button onClick={() => setShowPasswordReset(false)}
-                    style={{ padding: '10px 20px', margin: '10px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-              Cancel
-            </button>
-          </div>
-      </div>
-      )}
         </div>
       </main>
 
@@ -1277,7 +1253,7 @@ function App() {
           </div>
         </div>
       )}
-    </div>
+      </div>
   );
 }
 

@@ -29,12 +29,12 @@ const LoginForms = ({
   onLogin,
   onCreateUser,
   onPasswordReset,
-  onShowPasswordReset,
+  onBack,
+  onFetchTrainers,
   onBackToWelcome,
   selectedTrainerId,
   setSelectedTrainerId,
-  availableTrainers,
-  onFetchTrainers
+  availableTrainers
 }) => {
   // Detect if we're on desktop
   const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
@@ -47,224 +47,452 @@ const LoginForms = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-  
-  // Mobile-friendly input styles
-  const inputStyle = {
-    padding: '12px',
-    margin: '8px 0',
-    width: '100%',
-    maxWidth: isDesktop ? '400px' : '300px',
-    border: '1px solid #ccc',
-    borderRadius: '6px',
-    fontSize: '16px', // Prevents zoom on iOS
-    minHeight: '44px', // Touch-friendly
-    backgroundColor: '#b376f5',
-    color: 'white'
+
+  // Determine current form type and title
+  const getFormInfo = () => {
+    if (showClientLogin) return { title: 'Client Sign In', subtitle: 'Welcome back to your fitness journey', type: 'client' };
+    if (showTrainerLogin) return { title: 'Trainer Sign In', subtitle: 'Manage your clients and track progress', type: 'trainer' };
+    if (showNewClient) return { title: 'Create Client Account', subtitle: 'Join the fitness community', type: 'client' };
+    if (showNewTrainer) return { title: 'Create Trainer Account', subtitle: 'Start managing your fitness programs', type: 'trainer' };
+    if (showPasswordReset) return { title: 'Reset Password', subtitle: 'Enter your email to reset your password', type: 'reset' };
+    return { title: '', subtitle: '', type: '' };
   };
 
-  const buttonStyle = {
-    padding: '12px 24px',
-    margin: '8px 0',
-    border: 'none',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    fontSize: '1rem',
-    fontWeight: 'bold',
-    minHeight: '44px', // Touch-friendly
-    width: '100%',
-    maxWidth: '300px'
-  };
+  const formInfo = getFormInfo();
+  const isLoginForm = showClientLogin || showTrainerLogin;
+  const isSignupForm = showNewClient || showNewTrainer;
+  const isClientForm = showClientLogin || showNewClient;
+
+  if (!formInfo.title) return null;
 
   return (
-    <div style={{ 
-      display: 'grid', 
-      gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(320px, 1fr))', 
-      gap: isDesktop ? '60px' : '20px', 
-      margin: isDesktop ? '40px 0' : '20px 0',
-      padding: isDesktop ? '0 60px' : '0 20px',
-      maxWidth: isDesktop ? '1600px' : '1200px',
-      margin: '20px auto',
-      width: isDesktop ? '95%' : '100%'
+    <div style={{
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      background: 'rgba(0, 0, 0, 0.5)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      zIndex: 1000,
+      padding: '20px'
     }}>
-      {/* Client Side */}
-      <div style={{ 
-        textAlign: 'center', 
-        padding: isDesktop ? '30px' : '20px', 
-        backgroundColor: '#b376f5',
-        borderRadius: '12px',
-        boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
-        border: '2px solid #007bff'
+      <div style={{
+        background: 'white',
+        borderRadius: '20px',
+        padding: isDesktop ? '40px' : '30px',
+        width: '100%',
+        maxWidth: isDesktop ? '500px' : '400px',
+        maxHeight: '90vh',
+        overflowY: 'auto',
+        boxShadow: '0 25px 50px rgba(0, 0, 0, 0.25)',
+        position: 'relative'
       }}>
-        <h2 style={{ color: '#007bff', fontSize: 'clamp(1.2rem, 3vw, 1.5rem)' }}>Client Portal</h2>
-        
-        {/* Client Login Form */}
-        {showClientLogin && (
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#007bff', margin: 0, fontSize: '1.2rem' }}>Client Login</h3>
-              <button onClick={onBackToWelcome}
-                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
-                ← Back
-              </button>
-            </div>
-            <p style={{ fontSize: '0.9rem', color: '#666' }}>Enter your credentials to get started</p>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
-              <input type="email" placeholder="Enter your email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)}
-                     style={inputStyle} />
-              <input type="password" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)}
-                     style={inputStyle} />
-              <button onClick={() => onLogin(loginEmail, loginPassword, 'client')} disabled={loggingIn || isLoading}
-                      style={{ 
-                        ...buttonStyle, 
-                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#6f42c1', 
-                        color: 'white',
-                        cursor: (loggingIn || isLoading) ? 'not-allowed' : 'pointer'
-                      }}>
-                {loggingIn || isLoading ? 'Logging in...' : 'Login as Client'}
-              </button>
-              <button onClick={onShowPasswordReset}
-                      style={{ ...buttonStyle, backgroundColor: 'transparent', color: '#007bff', textDecoration: 'underline', minHeight: '36px' }}>
-                Forgot Password?
-              </button>
-            </div>
+        {/* Close button */}
+        <button
+          onClick={onBackToWelcome}
+          style={{
+            position: 'absolute',
+            top: '20px',
+            right: '20px',
+            background: 'none',
+            border: 'none',
+            fontSize: '24px',
+            cursor: 'pointer',
+            color: '#718096',
+            padding: '8px',
+            borderRadius: '50%',
+            transition: 'all 0.2s ease'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = '#f7fafc';
+            e.currentTarget.style.color = '#2d3748';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = 'none';
+            e.currentTarget.style.color = '#718096';
+          }}
+        >
+          ×
+        </button>
+
+        {/* Header */}
+        <div style={{ marginBottom: '32px', textAlign: 'center' }}>
+          <div style={{
+            width: '60px',
+            height: '60px',
+            background: isClientForm ? 'linear-gradient(135deg, #6f42c1, #b376f5)' : 'linear-gradient(135deg, #8e44ad, #b376f5)',
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '0 auto 20px auto',
+            fontSize: '24px'
+          }}>
+            {isClientForm ? '💪' : '🏋️'}
+          </div>
+          
+          <h1 style={{
+            fontSize: isDesktop ? '2rem' : '1.5rem',
+            fontWeight: '700',
+            color: '#2d3748',
+            margin: '0 0 8px 0'
+          }}>
+            {formInfo.title}
+          </h1>
+          
+          <p style={{
+            fontSize: '1rem',
+            color: '#718096',
+            margin: '0',
+            lineHeight: '1.5'
+          }}>
+            {formInfo.subtitle}
+          </p>
+        </div>
+
+        {/* Messages */}
+        {(message || error) && (
+          <div style={{
+            padding: '16px',
+            borderRadius: '12px',
+            marginBottom: '24px',
+            background: error ? '#fed7d7' : '#c6f6d5',
+            color: error ? '#c53030' : '#2f855a',
+            fontSize: '0.9rem',
+            border: `1px solid ${error ? '#feb2b2' : '#9ae6b4'}`
+          }}>
+            {error || message}
           </div>
         )}
-        
-        {/* New Client Form */}
-        {showNewClient && (
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#007bff', margin: 0, fontSize: '1.2rem' }}>Create New Client Account</h3>
-              <button onClick={onBackToWelcome}
-                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
-                ← Back
-              </button>
+
+        {/* Forms */}
+        <form onSubmit={isLoginForm ? onLogin : onCreateUser} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {/* Email field (all forms) */}
+          <div>
+            <label style={{
+              display: 'block',
+              fontSize: '0.9rem',
+              fontWeight: '600',
+              color: '#4a5568',
+              marginBottom: '8px'
+            }}>
+              Email Address
+            </label>
+            <input
+              type="email"
+              value={isLoginForm ? loginEmail : email}
+              onChange={(e) => isLoginForm ? setLoginEmail(e.target.value) : setEmail(e.target.value)}
+              placeholder="Enter your email"
+              required
+              style={{
+                width: '100%',
+                padding: '16px',
+                border: '2px solid #e2e8f0',
+                borderRadius: '12px',
+                fontSize: '1rem',
+                transition: 'border-color 0.2s ease',
+                boxSizing: 'border-box'
+              }}
+              onFocus={(e) => e.target.style.borderColor = isClientForm ? '#6f42c1' : '#8e44ad'}
+              onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+            />
+          </div>
+
+          {/* Password field (login forms) */}
+          {isLoginForm && (
+            <div>
+              <label style={{
+                display: 'block',
+                fontSize: '0.9rem',
+                fontWeight: '600',
+                color: '#4a5568',
+                marginBottom: '8px'
+              }}>
+                Password
+              </label>
+              <input
+                type="password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="Enter your password"
+                required
+                style={{
+                  width: '100%',
+                  padding: '16px',
+                  border: '2px solid #e2e8f0',
+                  borderRadius: '12px',
+                  fontSize: '1rem',
+                  transition: 'border-color 0.2s ease',
+                  boxSizing: 'border-box'
+                }}
+                onFocus={(e) => e.target.style.borderColor = isClientForm ? '#6f42c1' : '#8e44ad'}
+                onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+              />
             </div>
-            <p style={{ fontSize: '0.9rem', color: '#666' }}>Create your client account</p>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
-              <input type="text" placeholder="First Name" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                     style={inputStyle} />
-              <input type="text" placeholder="Last Initial" value={lastInitial} onChange={(e) => setLastInitial(e.target.value)}
-                     style={inputStyle} />
-              <input type="text" placeholder="Team Name" value={teamName} onChange={(e) => setTeamName(e.target.value)}
-                     style={inputStyle} />
-              
-              {/* Trainer Selection */}
-              <div style={{ width: '100%', maxWidth: '300px', margin: '8px 0' }}>
-                <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', color: '#333', textAlign: 'left' }}>
-                  Select Your Trainer:
-                </label>
-                <select 
-                  value={selectedTrainerId} 
-                  onChange={(e) => setSelectedTrainerId(e.target.value)}
-                  onFocus={onFetchTrainers}
-                  style={inputStyle}
-                >
-                  <option value="">Choose a trainer...</option>
-                  {availableTrainers.map((trainer) => (
-                    <option key={trainer.id} value={trainer.id}>
-                      {trainer.firstName} {trainer.lastInitial} ({trainer.email})
-                    </option>
-                  ))}
-                </select>
+          )}
+
+          {/* Password field (signup forms) */}
+          {isSignupForm && (
+            <div>
+              <label style={{
+                display: 'block',
+                fontSize: '0.9rem',
+                fontWeight: '600',
+                color: '#4a5568',
+                marginBottom: '8px'
+              }}>
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Create a password"
+                required
+                style={{
+                  width: '100%',
+                  padding: '16px',
+                  border: '2px solid #e2e8f0',
+                  borderRadius: '12px',
+                  fontSize: '1rem',
+                  transition: 'border-color 0.2s ease',
+                  boxSizing: 'border-box'
+                }}
+                onFocus={(e) => e.target.style.borderColor = isClientForm ? '#6f42c1' : '#8e44ad'}
+                onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+              />
+            </div>
+          )}
+
+          {/* Signup form fields */}
+          {isSignupForm && (
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 80px', gap: '16px' }}>
+                <div>
+                  <label style={{
+                    display: 'block',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                    color: '#4a5568',
+                    marginBottom: '8px'
+                  }}>
+                    First Name
+                  </label>
+                  <input
+                    type="text"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="First name"
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '16px',
+                      border: '2px solid #e2e8f0',
+                      borderRadius: '12px',
+                      fontSize: '1rem',
+                      transition: 'border-color 0.2s ease',
+                      boxSizing: 'border-box'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = isClientForm ? '#6f42c1' : '#8e44ad'}
+                    onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                  />
+                </div>
+                
+                <div>
+                  <label style={{
+                    display: 'block',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                    color: '#4a5568',
+                    marginBottom: '8px'
+                  }}>
+                    Last Initial
+                  </label>
+                  <input
+                    type="text"
+                    value={lastInitial}
+                    onChange={(e) => setLastInitial(e.target.value)}
+                    placeholder="L"
+                    maxLength="1"
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '16px',
+                      border: '2px solid #e2e8f0',
+                      borderRadius: '12px',
+                      fontSize: '1rem',
+                      transition: 'border-color 0.2s ease',
+                      textAlign: 'center',
+                      boxSizing: 'border-box'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = isClientForm ? '#6f42c1' : '#8e44ad'}
+                    onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                  />
+                </div>
               </div>
-              
-              <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)}
-                     style={inputStyle} />
-              <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
-                     style={inputStyle} />
-              <button onClick={onCreateUser} disabled={isLoading}
-                      style={{ 
-                        ...buttonStyle, 
-                        backgroundColor: isLoading ? '#6c757d' : '#f7dc6f', 
-                        color: 'white',
-                        cursor: isLoading ? 'not-allowed' : 'pointer'
-                      }}>
-                {isLoading ? 'Creating Account...' : 'Create Client Account'}
-              </button>
+
+              <div>
+                <label style={{
+                  display: 'block',
+                  fontSize: '0.9rem',
+                  fontWeight: '600',
+                  color: '#4a5568',
+                  marginBottom: '8px'
+                }}>
+                  Team Name
+                </label>
+                <input
+                  type="text"
+                  value={teamName}
+                  onChange={(e) => setTeamName(e.target.value)}
+                  placeholder="Enter your team name"
+                  required
+                  style={{
+                    width: '100%',
+                    padding: '16px',
+                    border: '2px solid #e2e8f0',
+                    borderRadius: '12px',
+                    fontSize: '1rem',
+                    transition: 'border-color 0.2s ease',
+                    boxSizing: 'border-box'
+                  }}
+                  onFocus={(e) => e.target.style.borderColor = isClientForm ? '#6f42c1' : '#8e44ad'}
+                  onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                />
+              </div>
+
+              {/* Trainer selection for new clients */}
+              {showNewClient && (
+                <div>
+                  <label style={{
+                    display: 'block',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                    color: '#4a5568',
+                    marginBottom: '8px'
+                  }}>
+                    Select Your Trainer
+                  </label>
+                  <select
+                    value={selectedTrainerId}
+                    onChange={(e) => setSelectedTrainerId(e.target.value)}
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '16px',
+                      border: '2px solid #e2e8f0',
+                      borderRadius: '12px',
+                      fontSize: '1rem',
+                      transition: 'border-color 0.2s ease',
+                      background: 'white',
+                      boxSizing: 'border-box'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = '#6f42c1'}
+                    onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                  >
+                    <option value="">Choose a trainer...</option>
+                    {availableTrainers.map(trainer => (
+                      <option key={trainer.id} value={trainer.id}>
+                        {trainer.firstName} {trainer.lastInitial}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Password reset form */}
+          {showPasswordReset && (
+            <div>
+              <label style={{
+                display: 'block',
+                fontSize: '0.9rem',
+                fontWeight: '600',
+                color: '#4a5568',
+                marginBottom: '8px'
+              }}>
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={recoveryEmailAddress}
+                onChange={(e) => setRecoveryEmailAddress(e.target.value)}
+                placeholder="Enter your email"
+                required
+                style={{
+                  width: '100%',
+                  padding: '16px',
+                  border: '2px solid #e2e8f0',
+                  borderRadius: '12px',
+                  fontSize: '1rem',
+                  transition: 'border-color 0.2s ease',
+                  boxSizing: 'border-box'
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#6f42c1'}
+                onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+              />
             </div>
-          </div>
-        )}
-      </div>
-      
-      {/* Trainer Section */}
-      <div style={{ 
-        textAlign: 'center', 
-        padding: isDesktop ? '30px' : '20px', 
-        backgroundColor: '#b376f5',
-        borderRadius: '12px',
-        boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
-        border: '2px solid #17a2b8'
-      }}>
-        <h2 style={{ color: '#17a2b8', fontSize: 'clamp(1.2rem, 3vw, 1.5rem)' }}>Trainer Portal</h2>
-        
-        {/* Trainer Login Form */}
-        {showTrainerLogin && (
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#17a2b8', margin: 0, fontSize: '1.2rem' }}>Trainer Login</h3>
-              <button onClick={onBackToWelcome}
-                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
-                ← Back
-              </button>
-            </div>
-            <p style={{ fontSize: '0.9rem', color: '#666' }}>Enter your credentials</p>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
-              <input type="email" placeholder="Enter your email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)}
-                     style={inputStyle} />
-              <input type="password" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)}
-                     style={inputStyle} />
-              <button onClick={() => onLogin(loginEmail, loginPassword, 'trainer')} disabled={loggingIn || isLoading}
-                      style={{ 
-                        ...buttonStyle, 
-                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#8e44ad', 
-                        color: 'white',
-                        cursor: (loggingIn || isLoading) ? 'not-allowed' : 'pointer'
-                      }}>
-                {loggingIn || isLoading ? 'Logging in...' : 'Login as Trainer'}
-              </button>
-              <button onClick={onShowPasswordReset}
-                      style={{ ...buttonStyle, backgroundColor: 'transparent', color: '#17a2b8', textDecoration: 'underline', minHeight: '36px' }}>
-                Forgot Password?
-              </button>
-            </div>
-          </div>
-        )}
-        
-        {/* New Trainer Form */}
-        {showNewTrainer && (
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-              <h3 style={{ color: '#17a2b8', margin: 0, fontSize: '1.2rem' }}>Create New Trainer Account</h3>
-              <button onClick={onBackToWelcome}
-                      style={{ ...buttonStyle, padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', width: 'auto', minHeight: '36px' }}>
-                ← Back
-              </button>
-            </div>
-            <p style={{ fontSize: '0.9rem', color: '#666' }}>Create your trainer account</p>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
-              <input type="text" placeholder="First Name" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                     style={inputStyle} />
-              <input type="text" placeholder="Last Initial" value={lastInitial} onChange={(e) => setLastInitial(e.target.value)}
-                     style={inputStyle} />
-              <input type="text" placeholder="Team Name" value={teamName} onChange={(e) => setTeamName(e.target.value)}
-                     style={inputStyle} />
-              <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)}
-                     style={inputStyle} />
-              <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
-                     style={inputStyle} />
-              <button onClick={onCreateUser} disabled={isLoading}
-                      style={{ 
-                        ...buttonStyle, 
-                        backgroundColor: isLoading ? '#6c757d' : '#f7dc6f', 
-                        color: isLoading ? 'white' : '#2c3e50',
-                        cursor: isLoading ? 'not-allowed' : 'pointer'
-                      }}>
-                {isLoading ? 'Creating Account...' : 'Create Trainer Account'}
-              </button>
-            </div>
-          </div>
-        )}
+          )}
+
+          {/* Submit button */}
+          <button
+            type="submit"
+            disabled={isLoading || loggingIn}
+            style={{
+              background: isClientForm ? 'linear-gradient(135deg, #6f42c1, #b376f5)' : 'linear-gradient(135deg, #8e44ad, #b376f5)',
+              color: 'white',
+              border: 'none',
+              borderRadius: '12px',
+              padding: '16px',
+              fontSize: '1rem',
+              fontWeight: '600',
+              cursor: isLoading || loggingIn ? 'not-allowed' : 'pointer',
+              transition: 'all 0.2s ease',
+              opacity: isLoading || loggingIn ? 0.7 : 1,
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'
+            }}
+            onMouseEnter={(e) => {
+              if (!isLoading && !loggingIn) {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.2)';
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!isLoading && !loggingIn) {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+              }
+            }}
+          >
+            {isLoading || loggingIn ? 'Processing...' : 
+             showPasswordReset ? 'Send Reset Email' :
+             isLoginForm ? 'Sign In' : 'Create Account'}
+          </button>
+
+          {/* Forgot password link (login forms only) */}
+          {isLoginForm && (
+            <button
+              type="button"
+              onClick={onPasswordReset}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: isClientForm ? '#6f42c1' : '#8e44ad',
+                fontSize: '0.9rem',
+                cursor: 'pointer',
+                textDecoration: 'underline',
+                padding: '8px 0',
+                alignSelf: 'flex-start'
+              }}
+            >
+              Forgot your password?
+            </button>
+          )}
+        </form>
       </div>
     </div>
   );
