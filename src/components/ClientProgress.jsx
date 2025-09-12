@@ -20,25 +20,25 @@ const ClientProgress = ({ entries, onBack }) => {
         <div style={{ width: '100%', maxWidth: '1000px' }}>
           {/* Summary Stats */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-            <div style={{ backgroundColor: '#e8f5e8', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Total Entries</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#155724', margin: 0 }}>{entries.length}</p>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Total Entries</h3>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>{entries.length}</p>
             </div>
-            <div style={{ backgroundColor: '#e8f5e8', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Average Points</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#155724', margin: 0 }}>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Average Points</h3>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>
                 {Math.round(entries.reduce((sum, entry) => sum + entry.totalPoints, 0) / entries.length) || 0}
               </p>
             </div>
-            <div style={{ backgroundColor: '#e8f5e8', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Best Day</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#155724', margin: 0 }}>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Best Day</h3>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>
                 {Math.max(...entries.map(entry => entry.totalPoints)) || 0}
               </p>
             </div>
-            <div style={{ backgroundColor: '#e8f5e8', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #28a745' }}>
-              <h3 style={{ color: '#155724', margin: '0 0 10px 0' }}>Total Points</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#155724', margin: 0 }}>
+            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
+              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Total Points</h3>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>
                 {entries.reduce((sum, entry) => sum + entry.totalPoints, 0)}
               </p>
             </div>
@@ -58,37 +58,37 @@ const ClientProgress = ({ entries, onBack }) => {
                 <div style={{ fontSize: '14px', color: '#666' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ color: entry.satiety >= 3 && entry.satiety <= 6 ? '#28a745' : '#dc3545' }}>
+                      <span style={{ color: entry.satiety >= 3 && entry.satiety <= 6 ? '#4a7c59' : '#dc3545' }}>
                         {entry.satiety >= 3 && entry.satiety <= 6 ? '✓' : '✗'}
                       </span>
                       <span>Satiety ({entry.satiety}/10)</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ color: entry.water ? '#28a745' : '#dc3545' }}>
+                      <span style={{ color: entry.water ? '#4a7c59' : '#dc3545' }}>
                         {entry.water ? '✓' : '✗'}
                       </span>
                       <span>Water</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ color: entry.fruitsVeggies ? '#28a745' : '#dc3545' }}>
+                      <span style={{ color: entry.fruitsVeggies ? '#4a7c59' : '#dc3545' }}>
                         {entry.fruitsVeggies ? '✓' : '✗'}
                       </span>
                       <span>Fruits/Veggies</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ color: entry.nutritionChoice ? '#28a745' : '#dc3545' }}>
+                      <span style={{ color: entry.nutritionChoice ? '#4a7c59' : '#dc3545' }}>
                         {entry.nutritionChoice ? '✓' : '✗'}
                       </span>
                       <span>Nutrition Choice</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ color: entry.rejuvenation ? '#28a745' : '#dc3545' }}>
+                      <span style={{ color: entry.rejuvenation ? '#4a7c59' : '#dc3545' }}>
                         {entry.rejuvenation ? '✓' : '✗'}
                       </span>
                       <span>Rejuvenation</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ color: entry.workout !== 'none' ? '#28a745' : '#dc3545' }}>
+                      <span style={{ color: entry.workout !== 'none' ? '#4a7c59' : '#dc3545' }}>
                         {entry.workout !== 'none' ? '✓' : '✗'}
                       </span>
                       <span>Workout ({entry.workout})</span>
@@ -97,14 +97,14 @@ const ClientProgress = ({ entries, onBack }) => {
                   
                   {entry.extraWorkout && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
-                      <span style={{ color: '#28a745' }}>✓</span>
+                      <span style={{ color: '#4a7c59' }}>✓</span>
                       <span>Extra Workout</span>
                     </div>
                   )}
                   
                   {entry.weeklyBonus && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
-                      <span style={{ color: '#28a745' }}>✓</span>
+                      <span style={{ color: '#4a7c59' }}>✓</span>
                       <span>Weekly Bonus: {entry.weeklyBonus}</span>
                     </div>
                   )}
@@ -116,7 +116,7 @@ const ClientProgress = ({ entries, onBack }) => {
                       {Object.entries(entry.specialEvents).map(([key, value]) => 
                         value && (
                           <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px' }}>
-                            <span style={{ color: '#28a745' }}>✓</span>
+                            <span style={{ color: '#4a7c59' }}>✓</span>
                             <span style={{ textTransform: 'capitalize' }}>{key.replace(/([A-Z])/g, ' $1').trim()}</span>
                           </div>
                         )
