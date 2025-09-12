@@ -1,6 +1,6 @@
 import React from 'react';
 
-const TrainerClients = ({ clients, onBack }) => {
+const TrainerClients = ({ trainerClients, onBack }) => {
   // Detect if we're on desktop
   const [isDesktop, setIsDesktop] = React.useState(window.innerWidth > 1024);
   
@@ -13,173 +13,381 @@ const TrainerClients = ({ clients, onBack }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Calculate client statistics
-  const calculateClientStats = (client) => {
-    const totalPoints = client.entries.reduce((sum, entry) => sum + entry.totalPoints, 0);
-    const averagePoints = client.entries.length > 0 ? Math.round(totalPoints / client.entries.length) : 0;
-    const bestDay = client.entries.length > 0 ? Math.max(...client.entries.map(entry => entry.totalPoints)) : 0;
-    const streak = calculateStreak(client.entries);
-    const lastEntry = client.entries.length > 0 ? client.entries[0] : null;
-    
-    return {
-      totalPoints,
-      averagePoints,
-      bestDay,
-      streak,
-      entryCount: client.entries.length,
-      lastEntry
-    };
-  };
+  // Calculate trainer statistics
+  const totalClients = trainerClients.length;
+  const totalPoints = trainerClients.reduce((sum, client) => sum + client.totalPoints, 0);
+  const averagePoints = totalClients > 0 ? Math.round(totalPoints / totalClients) : 0;
+  const mostActiveClient = totalClients > 0 ? trainerClients.reduce((max, client) => 
+    client.entryCount > max.entryCount ? client : max
+  ) : null;
 
-  const calculateStreak = (entries) => {
-    if (entries.length === 0) return 0;
-    
-    // Sort entries by date (newest first)
-    const sortedEntries = [...entries].sort((a, b) => new Date(b.date) - new Date(a.date));
-    
-    let streak = 0;
-    let currentDate = new Date();
-    
-    for (const entry of sortedEntries) {
-      const entryDate = new Date(entry.date);
-      const daysDiff = Math.floor((currentDate - entryDate) / (1000 * 60 * 60 * 24));
-      
-      if (daysDiff === streak) {
-        streak++;
-        currentDate = entryDate;
-      } else {
-        break;
-      }
-    }
-    
-    return streak;
-  };
-
-  const clientsWithStats = clients.map(client => ({
-    ...client,
-    stats: calculateClientStats(client)
-  }));
-
-  // Sort clients by total points (highest first)
-  clientsWithStats.sort((a, b) => b.stats.totalPoints - a.stats.totalPoints);
+  const trainerStats = [
+    { label: 'Total Clients', value: totalClients, icon: '👥', color: '#667eea' },
+    { label: 'Total Points', value: totalPoints, icon: '🏆', color: '#f093fb' },
+    { label: 'Average Points', value: averagePoints, icon: '📊', color: '#4facfe' },
+    { label: 'Most Active', value: mostActiveClient ? mostActiveClient.entryCount : 0, icon: '⭐', color: '#43e97b' }
+  ];
 
   return (
-    <div style={{ 
-      display: 'flex', 
-      flexDirection: 'column', 
-      alignItems: 'center', 
-      margin: '20px 0', 
-      padding: isDesktop ? '30px' : '20px', 
-      border: '2px solid #1e3a2e', 
-      borderRadius: '12px', 
-      backgroundColor: '#b376f5', 
-      color: 'white',
-      maxWidth: isDesktop ? '1200px' : '100%',
-      marginLeft: 'auto',
-      marginRight: 'auto'
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #b376f5 0%, #8e44ad 100%)',
+      padding: isDesktop ? '60px 40px' : '40px 20px'
     }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
-        <h2 style={{ color: '#a8d5ba', margin: 0 }}>My Clients</h2>
-        <button onClick={onBack}
-                style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-          ← Back to Dashboard
-        </button>
-      </div>
-      
-      {clientsWithStats.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '40px' }}>
-          <h3 style={{ color: '#6c757d' }}>No clients found</h3>
-          <p>Clients need to register and start tracking their habits to appear here.</p>
-        </div>
-      ) : (
-        <div style={{ width: '100%', maxWidth: '1200px' }}>
-          {/* Summary Stats */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
-              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Total Clients</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>{clientsWithStats.length}</p>
-            </div>
-            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
-              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Total Points</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>
-                {clientsWithStats.reduce((sum, client) => sum + client.stats.totalPoints, 0)}
-              </p>
-            </div>
-            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
-              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Most Active</h3>
-              <p style={{ fontSize: '18px', fontWeight: 'bold', color: '#155724', margin: 0 }}>
-                {clientsWithStats[0]?.firstName || 'N/A'}
-              </p>
-            </div>
-            <div style={{ backgroundColor: '#2d5a3d', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #1e3a2e' }}>
-              <h3 style={{ color: '#a8d5ba', margin: '0 0 10px 0' }}>Avg Points/Client</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#a8d5ba', margin: 0 }}>
-                {Math.round(clientsWithStats.reduce((sum, client) => sum + client.stats.totalPoints, 0) / clientsWithStats.length) || 0}
-              </p>
-            </div>
-          </div>
-
-          {/* Clients Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '20px' }}>
-            {clientsWithStats.map((client, index) => (
-              <div key={client.id} style={{ backgroundColor: 'white', borderRadius: '8px', padding: '20px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)', border: '1px solid #dee2e6' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                  <h3 style={{ color: '#28a745', margin: 0, fontSize: '20px' }}>
-                    #{index + 1} {client.firstName} {client.lastInitial}
-                  </h3>
-                  <span style={{ backgroundColor: '#28a745', color: 'white', padding: '4px 8px', borderRadius: '12px', fontSize: '12px', fontWeight: 'bold' }}>
-                    {client.teamName}
-                  </span>
-                </div>
-                
-                <div style={{ marginBottom: '15px' }}>
-                  <p style={{ margin: '5px 0', fontSize: '16px' }}>
-                    <strong>Email:</strong> {client.email}
-                  </p>
-                  <p style={{ margin: '5px 0', fontSize: '16px' }}>
-                    <strong>Last Entry:</strong> {client.stats.lastEntry ? client.stats.lastEntry.date : 'No entries yet'}
-                  </p>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', marginBottom: '15px' }}>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#b376f5', borderRadius: '6px' }}>
-                    <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#28a745' }}>{client.stats.totalPoints}</div>
-                    <div style={{ fontSize: '12px', color: '#6c757d' }}>Total Points</div>
-                  </div>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#b376f5', borderRadius: '6px' }}>
-                    <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#17a2b8' }}>{client.stats.averagePoints}</div>
-                    <div style={{ fontSize: '12px', color: '#6c757d' }}>Average</div>
-                  </div>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#b376f5', borderRadius: '6px' }}>
-                    <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#ffc107' }}>{client.stats.bestDay}</div>
-                    <div style={{ fontSize: '12px', color: '#6c757d' }}>Best Day</div>
-                  </div>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#b376f5', borderRadius: '6px' }}>
-                    <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#dc3545' }}>{client.stats.streak}</div>
-                    <div style={{ fontSize: '12px', color: '#6c757d' }}>Day Streak</div>
-                  </div>
-                </div>
-
-                <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#e9ecef', borderRadius: '6px' }}>
-                  <span style={{ fontSize: '14px', color: '#6c757d' }}>
-                    {client.stats.entryCount} entries submitted
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Motivational Message */}
-          <div style={{ marginTop: '20px', padding: '15px', backgroundColor: '#d1ecf1', borderRadius: '8px', border: '1px solid #bee5eb', textAlign: 'center' }}>
-            <p style={{ margin: 0, color: '#0c5460', fontWeight: 'bold' }}>
-              {clientsWithStats.length > 0 
-                ? `Great job managing ${clientsWithStats.length} client${clientsWithStats.length === 1 ? '' : 's'}! Keep up the excellent work! 💪`
-                : "No clients yet. Encourage people to join your fitness program!"
-              }
+      <div style={{
+        maxWidth: isDesktop ? '1200px' : '100%',
+        margin: '0 auto'
+      }}>
+        {/* Header */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '40px'
+        }}>
+          <button
+            onClick={onBack}
+            style={{
+              background: 'rgba(255,255,255,0.2)',
+              border: 'none',
+              borderRadius: '12px',
+              padding: '12px 20px',
+              color: 'white',
+              fontSize: '1rem',
+              fontWeight: '600',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              backdropFilter: 'blur(10px)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.3)';
+              e.currentTarget.style.transform = 'translateX(-4px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.2)';
+              e.currentTarget.style.transform = 'translateX(0)';
+            }}
+          >
+            ← Back to Dashboard
+          </button>
+          
+          <div style={{ textAlign: 'center', flex: 1 }}>
+            <h1 style={{
+              fontSize: isDesktop ? '2.5rem' : '2rem',
+              fontWeight: '700',
+              color: 'white',
+              margin: '0',
+              textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
+            }}>
+              My Clients
+            </h1>
+            <p style={{
+              fontSize: '1rem',
+              color: 'rgba(255,255,255,0.9)',
+              margin: '8px 0 0 0'
+            }}>
+              Manage and track your assigned clients' progress
             </p>
           </div>
         </div>
-      )}
+
+        {/* Trainer Stats */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: isDesktop ? 'repeat(4, 1fr)' : 'repeat(2, 1fr)',
+          gap: isDesktop ? '30px' : '20px',
+          marginBottom: '40px'
+        }}>
+          {trainerStats.map((stat, index) => (
+            <div key={stat.label} style={{
+              background: 'white',
+              borderRadius: '16px',
+              padding: '24px',
+              textAlign: 'center',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              transition: 'all 0.2s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-4px)';
+              e.currentTarget.style.boxShadow = '0 12px 40px rgba(0,0,0,0.15)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.1)';
+            }}>
+              <div style={{
+                fontSize: '2rem',
+                marginBottom: '12px'
+              }}>
+                {stat.icon}
+              </div>
+              <div style={{
+                fontSize: isDesktop ? '2rem' : '1.5rem',
+                fontWeight: '700',
+                color: stat.color,
+                marginBottom: '8px'
+              }}>
+                {stat.value}
+              </div>
+              <div style={{
+                fontSize: '0.9rem',
+                color: '#718096',
+                fontWeight: '500'
+              }}>
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Most Active Client Highlight */}
+        {mostActiveClient && (
+          <div style={{
+            background: 'linear-gradient(135deg, #43e97b, #38f9d7)',
+            borderRadius: '16px',
+            padding: '24px',
+            marginBottom: '40px',
+            color: 'white',
+            textAlign: 'center',
+            boxShadow: '0 8px 32px rgba(67, 233, 123, 0.3)'
+          }}>
+            <h3 style={{
+              fontSize: '1.3rem',
+              fontWeight: '600',
+              margin: '0 0 8px 0'
+            }}>
+              🔥 Most Active Client
+            </h3>
+            <p style={{
+              fontSize: '1rem',
+              margin: '0',
+              opacity: 0.9
+            }}>
+              {mostActiveClient.firstName} {mostActiveClient.lastInitial} leads with {mostActiveClient.entryCount} entries!
+            </p>
+          </div>
+        )}
+
+        {/* Clients Grid */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : '1fr',
+          gap: '30px',
+          marginBottom: '30px'
+        }}>
+          {trainerClients.length === 0 ? (
+            <div style={{
+              gridColumn: '1 / -1',
+              background: 'white',
+              borderRadius: '20px',
+              padding: '60px 40px',
+              textAlign: 'center',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.15)'
+            }}>
+              <div style={{ fontSize: '4rem', marginBottom: '20px' }}>👥</div>
+              <h3 style={{ fontSize: '1.5rem', margin: '0 0 12px 0', color: '#2d3748' }}>No clients assigned yet</h3>
+              <p style={{ color: '#718096', margin: '0' }}>Your assigned clients will appear here once they register and are linked to your account.</p>
+            </div>
+          ) : (
+            trainerClients.map((client, index) => (
+              <div key={client.id} style={{
+                background: 'white',
+                borderRadius: '20px',
+                padding: '30px',
+                boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                transition: 'all 0.3s ease'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-8px)';
+                e.currentTarget.style.boxShadow = '0 30px 60px rgba(0,0,0,0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
+              }}>
+                {/* Client Header */}
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: '20px'
+                }}>
+                  <div>
+                    <h3 style={{
+                      fontSize: '1.3rem',
+                      fontWeight: '600',
+                      color: '#2d3748',
+                      margin: '0 0 4px 0'
+                    }}>
+                      {client.firstName} {client.lastInitial}
+                    </h3>
+                    <p style={{
+                      fontSize: '0.9rem',
+                      color: '#718096',
+                      margin: '0'
+                    }}>
+                      {client.teamName}
+                    </p>
+                  </div>
+                  <div style={{
+                    background: 'linear-gradient(135deg, #8e44ad, #b376f5)',
+                    color: 'white',
+                    padding: '8px 16px',
+                    borderRadius: '20px',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                    boxShadow: '0 2px 8px rgba(142, 68, 173, 0.3)'
+                  }}>
+                    #{index + 1}
+                  </div>
+                </div>
+
+                {/* Client Stats Grid */}
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, 1fr)',
+                  gap: '16px',
+                  marginBottom: '20px'
+                }}>
+                  <div style={{
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    padding: '16px',
+                    textAlign: 'center',
+                    border: '1px solid #e2e8f0'
+                  }}>
+                    <div style={{
+                      fontSize: '1.5rem',
+                      fontWeight: '700',
+                      color: '#6f42c1',
+                      marginBottom: '4px'
+                    }}>
+                      {client.totalPoints}
+                    </div>
+                    <div style={{
+                      fontSize: '0.8rem',
+                      color: '#718096',
+                      fontWeight: '500'
+                    }}>
+                      Total Points
+                    </div>
+                  </div>
+                  
+                  <div style={{
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    padding: '16px',
+                    textAlign: 'center',
+                    border: '1px solid #e2e8f0'
+                  }}>
+                    <div style={{
+                      fontSize: '1.5rem',
+                      fontWeight: '700',
+                      color: '#8e44ad',
+                      marginBottom: '4px'
+                    }}>
+                      {client.averagePoints}
+                    </div>
+                    <div style={{
+                      fontSize: '0.8rem',
+                      color: '#718096',
+                      fontWeight: '500'
+                    }}>
+                      Average
+                    </div>
+                  </div>
+                  
+                  <div style={{
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    padding: '16px',
+                    textAlign: 'center',
+                    border: '1px solid #e2e8f0'
+                  }}>
+                    <div style={{
+                      fontSize: '1.5rem',
+                      fontWeight: '700',
+                      color: '#43e97b',
+                      marginBottom: '4px'
+                    }}>
+                      {client.bestDay}
+                    </div>
+                    <div style={{
+                      fontSize: '0.8rem',
+                      color: '#718096',
+                      fontWeight: '500'
+                    }}>
+                      Best Day
+                    </div>
+                  </div>
+                  
+                  <div style={{
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    padding: '16px',
+                    textAlign: 'center',
+                    border: '1px solid #e2e8f0'
+                  }}>
+                    <div style={{
+                      fontSize: '1.5rem',
+                      fontWeight: '700',
+                      color: '#4facfe',
+                      marginBottom: '4px'
+                    }}>
+                      {client.entryCount}
+                    </div>
+                    <div style={{
+                      fontSize: '0.8rem',
+                      color: '#718096',
+                      fontWeight: '500'
+                    }}>
+                      Entries
+                    </div>
+                  </div>
+                </div>
+
+                {/* Client Contact */}
+                <div style={{
+                  background: '#e6fffa',
+                  borderRadius: '12px',
+                  padding: '16px',
+                  border: '1px solid #9ae6b4'
+                }}>
+                  <div style={{
+                    fontSize: '0.9rem',
+                    color: '#2f855a',
+                    fontWeight: '500',
+                    marginBottom: '4px'
+                  }}>
+                    📧 Contact Information
+                  </div>
+                  <div style={{
+                    fontSize: '0.85rem',
+                    color: '#2f855a'
+                  }}>
+                    {client.email}
+                  </div>
+                  {client.lastEntryDate && (
+                    <div style={{
+                      fontSize: '0.8rem',
+                      color: '#2f855a',
+                      marginTop: '4px',
+                      opacity: 0.8
+                    }}>
+                      Last entry: {client.lastEntryDate}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
     </div>
   );
 };

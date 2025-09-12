@@ -13,209 +13,420 @@ const TeamProgress = ({ teamData, onBack }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Calculate comprehensive team statistics
-  const calculateTeamStats = () => {
-    if (!teamData || teamData.length === 0) {
-      return {
-        totalClients: 0,
-        totalPoints: 0,
-        averagePoints: 0,
-        totalEntries: 0,
-        averageEntriesPerClient: 0,
-        mostActiveClient: null,
-        bestSingleDay: 0,
-        teamStreak: 0,
-        recentActivity: 0,
-        teamPerformance: 'No data'
-      };
-    }
+  // Calculate team analytics
+  const totalClients = teamData.length;
+  const totalPoints = teamData.reduce((sum, client) => sum + client.totalPoints, 0);
+  const averagePointsPerDay = totalClients > 0 ? Math.round(totalPoints / totalClients) : 0;
+  const teamStreak = Math.min(...teamData.map(client => client.streak || 0));
+  const recentActivity = teamData.filter(client => client.lastEntryDate && 
+    new Date(client.lastEntryDate) >= new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)).length;
+  
+  const topPerformer = totalClients > 0 ? teamData.reduce((max, client) => 
+    client.totalPoints > max.totalPoints ? client : max
+  ) : null;
 
-    const totalClients = teamData.length;
-    const totalPoints = teamData.reduce((sum, client) => sum + client.entries.reduce((clientSum, entry) => clientSum + entry.totalPoints, 0), 0);
-    const totalEntries = teamData.reduce((sum, client) => sum + client.entries.length, 0);
-    const averagePoints = totalEntries > 0 ? Math.round(totalPoints / totalEntries) : 0;
-    const averageEntriesPerClient = totalClients > 0 ? Math.round(totalEntries / totalClients) : 0;
-
-    // Find most active client
-    const clientsWithStats = teamData.map(client => ({
-      ...client,
-      totalPoints: client.entries.reduce((sum, entry) => sum + entry.totalPoints, 0),
-      entryCount: client.entries.length
-    })).sort((a, b) => b.totalPoints - a.totalPoints);
-
-    const mostActiveClient = clientsWithStats[0];
-
-    // Find best single day across all clients
-    const bestSingleDay = Math.max(...teamData.flatMap(client => client.entries.map(entry => entry.totalPoints)), 0);
-
-    // Calculate team streak (consecutive days with at least one entry)
-    const allEntries = teamData.flatMap(client => 
-      client.entries.map(entry => ({ ...entry, clientName: `${client.firstName} ${client.lastInitial}` }))
-    ).sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    let teamStreak = 0;
-    let currentDate = new Date();
-    const processedDates = new Set();
-
-    for (const entry of allEntries) {
-      const entryDate = new Date(entry.date);
-      const dateKey = entryDate.toDateString();
-      
-      if (!processedDates.has(dateKey)) {
-        processedDates.add(dateKey);
-        const daysDiff = Math.floor((currentDate - entryDate) / (1000 * 60 * 60 * 24));
-        
-        if (daysDiff === teamStreak) {
-          teamStreak++;
-          currentDate = entryDate;
-        } else {
-          break;
-        }
-      }
-    }
-
-    // Calculate recent activity (entries in last 7 days)
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    const recentActivity = allEntries.filter(entry => new Date(entry.date) >= sevenDaysAgo).length;
-
-    // Determine team performance level
-    let teamPerformance = 'Getting Started';
-    if (averagePoints >= 100) teamPerformance = 'Excellent';
-    else if (averagePoints >= 80) teamPerformance = 'Great';
-    else if (averagePoints >= 60) teamPerformance = 'Good';
-    else if (averagePoints >= 40) teamPerformance = 'Fair';
-
-    return {
-      totalClients,
-      totalPoints,
-      averagePoints,
-      totalEntries,
-      averageEntriesPerClient,
-      mostActiveClient,
-      bestSingleDay,
-      teamStreak,
-      recentActivity,
-      teamPerformance
-    };
+  const getPerformanceRating = () => {
+    if (averagePointsPerDay >= 40) return { rating: 'Excellent', color: '#43e97b', emoji: '🌟' };
+    if (averagePointsPerDay >= 30) return { rating: 'Great', color: '#4facfe', emoji: '🎯' };
+    if (averagePointsPerDay >= 20) return { rating: 'Good', color: '#fa709a', emoji: '👍' };
+    return { rating: 'Improving', color: '#667eea', emoji: '📈' };
   };
 
-  const stats = calculateTeamStats();
+  const performance = getPerformanceRating();
+
+  const teamMetrics = [
+    { label: 'Team Size', value: totalClients, icon: '👥', color: '#667eea' },
+    { label: 'Total Points', value: totalPoints, icon: '🏆', color: '#f093fb' },
+    { label: 'Avg Points/Day', value: averagePointsPerDay, icon: '📊', color: '#4facfe' },
+    { label: 'Team Streak', value: teamStreak, icon: '🔥', color: '#43e97b' }
+  ];
 
   return (
-    <div style={{ 
-      display: 'flex', 
-      flexDirection: 'column', 
-      alignItems: 'center', 
-      margin: '20px 0', 
-      padding: isDesktop ? '30px' : '20px', 
-      border: '2px solid #6f42c1', 
-      borderRadius: '12px', 
-      backgroundColor: '#b376f5', 
-      color: 'white',
-      maxWidth: isDesktop ? '1200px' : '100%',
-      marginLeft: 'auto',
-      marginRight: 'auto'
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #b376f5 0%, #8e44ad 100%)',
+      padding: isDesktop ? '60px 40px' : '40px 20px'
     }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
-        <h2 style={{ color: '#6f42c1', margin: 0 }}>Team Progress Overview</h2>
-        <button onClick={onBack}
-                style={{ padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-          ← Back to Dashboard
-        </button>
-      </div>
-      
-      {stats.totalClients === 0 ? (
-        <div style={{ textAlign: 'center', padding: '40px' }}>
-          <h3 style={{ color: '#6c757d' }}>No team data available</h3>
-          <p>Clients need to start tracking their habits to see team progress!</p>
-        </div>
-      ) : (
-        <div style={{ width: '100%', maxWidth: '1200px' }}>
-          {/* Key Performance Indicators */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-            <div style={{ backgroundColor: '#e2e3f1', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #6f42c1' }}>
-              <h3 style={{ color: '#4a4a8a', margin: '0 0 10px 0' }}>Team Size</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#4a4a8a', margin: 0 }}>{stats.totalClients}</p>
-            </div>
-            <div style={{ backgroundColor: '#e2e3f1', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #6f42c1' }}>
-              <h3 style={{ color: '#4a4a8a', margin: '0 0 10px 0' }}>Total Points</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#4a4a8a', margin: 0 }}>{stats.totalPoints}</p>
-            </div>
-            <div style={{ backgroundColor: '#e2e3f1', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #6f42c1' }}>
-              <h3 style={{ color: '#4a4a8a', margin: '0 0 10px 0' }}>Avg Points/Day</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#4a4a8a', margin: 0 }}>{stats.averagePoints}</p>
-            </div>
-            <div style={{ backgroundColor: '#e2e3f1', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #6f42c1' }}>
-              <h3 style={{ color: '#4a4a8a', margin: '0 0 10px 0' }}>Team Streak</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#4a4a8a', margin: 0 }}>{stats.teamStreak} days</p>
-            </div>
-            <div style={{ backgroundColor: '#e2e3f1', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #6f42c1' }}>
-              <h3 style={{ color: '#4a4a8a', margin: '0 0 10px 0' }}>Recent Activity</h3>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#4a4a8a', margin: 0 }}>{stats.recentActivity} entries</p>
-              <p style={{ fontSize: '12px', color: '#6c757d', margin: '5px 0 0 0' }}>Last 7 days</p>
-            </div>
-            <div style={{ backgroundColor: '#e2e3f1', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '2px solid #6f42c1' }}>
-              <h3 style={{ color: '#4a4a8a', margin: '0 0 10px 0' }}>Performance</h3>
-              <p style={{ fontSize: '18px', fontWeight: 'bold', color: '#4a4a8a', margin: 0 }}>{stats.teamPerformance}</p>
-            </div>
-          </div>
-
-          {/* Detailed Statistics */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-            <div style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-              <h3 style={{ color: '#6f42c1', margin: '0 0 15px 0' }}>Activity Summary</h3>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <span>Total Entries:</span>
-                <strong>{stats.totalEntries}</strong>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <span>Avg Entries/Client:</span>
-                <strong>{stats.averageEntriesPerClient}</strong>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <span>Best Single Day:</span>
-                <strong style={{ color: '#28a745' }}>{stats.bestSingleDay} points</strong>
-              </div>
-            </div>
-
-            <div style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-              <h3 style={{ color: '#6f42c1', margin: '0 0 15px 0' }}>Top Performer</h3>
-              {stats.mostActiveClient ? (
-                <div>
-                  <div style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '10px' }}>
-                    {stats.mostActiveClient.firstName} {stats.mostActiveClient.lastInitial}
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
-                    <span>Total Points:</span>
-                    <strong style={{ color: '#28a745' }}>{stats.mostActiveClient.totalPoints}</strong>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
-                    <span>Entries:</span>
-                    <strong>{stats.mostActiveClient.entryCount}</strong>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span>Team:</span>
-                    <strong>{stats.mostActiveClient.teamName}</strong>
-                  </div>
-                </div>
-              ) : (
-                <p style={{ color: '#6c757d' }}>No data available</p>
-              )}
-            </div>
-          </div>
-
-          {/* Motivational Message */}
-          <div style={{ marginTop: '20px', padding: '15px', backgroundColor: '#e2e3f1', borderRadius: '8px', border: '1px solid #6f42c1', textAlign: 'center' }}>
-            <p style={{ margin: 0, color: '#4a4a8a', fontWeight: 'bold' }}>
-              {stats.totalClients > 0 
-                ? `Your team is performing ${stats.teamPerformance.toLowerCase()}! Keep motivating your ${stats.totalClients} client${stats.totalClients === 1 ? '' : 's'} to reach their goals! 🎯`
-                : "Start building your team! Encourage people to join your fitness program."
-              }
+      <div style={{
+        maxWidth: isDesktop ? '1200px' : '100%',
+        margin: '0 auto'
+      }}>
+        {/* Header */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '40px'
+        }}>
+          <button
+            onClick={onBack}
+            style={{
+              background: 'rgba(255,255,255,0.2)',
+              border: 'none',
+              borderRadius: '12px',
+              padding: '12px 20px',
+              color: 'white',
+              fontSize: '1rem',
+              fontWeight: '600',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              backdropFilter: 'blur(10px)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.3)';
+              e.currentTarget.style.transform = 'translateX(-4px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.2)';
+              e.currentTarget.style.transform = 'translateX(0)';
+            }}
+          >
+            ← Back to Dashboard
+          </button>
+          
+          <div style={{ textAlign: 'center', flex: 1 }}>
+            <h1 style={{
+              fontSize: isDesktop ? '2.5rem' : '2rem',
+              fontWeight: '700',
+              color: 'white',
+              margin: '0',
+              textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
+            }}>
+              Team Progress
+            </h1>
+            <p style={{
+              fontSize: '1rem',
+              color: 'rgba(255,255,255,0.9)',
+              margin: '8px 0 0 0'
+            }}>
+              Comprehensive analytics for your team's performance
             </p>
           </div>
         </div>
-      )}
+
+        {/* Team Metrics */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: isDesktop ? 'repeat(4, 1fr)' : 'repeat(2, 1fr)',
+          gap: isDesktop ? '30px' : '20px',
+          marginBottom: '40px'
+        }}>
+          {teamMetrics.map((metric, index) => (
+            <div key={metric.label} style={{
+              background: 'white',
+              borderRadius: '16px',
+              padding: '24px',
+              textAlign: 'center',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              transition: 'all 0.2s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-4px)';
+              e.currentTarget.style.boxShadow = '0 12px 40px rgba(0,0,0,0.15)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.1)';
+            }}>
+              <div style={{
+                fontSize: '2rem',
+                marginBottom: '12px'
+              }}>
+                {metric.icon}
+              </div>
+              <div style={{
+                fontSize: isDesktop ? '2rem' : '1.5rem',
+                fontWeight: '700',
+                color: metric.color,
+                marginBottom: '8px'
+              }}>
+                {metric.value}
+              </div>
+              <div style={{
+                fontSize: '0.9rem',
+                color: '#718096',
+                fontWeight: '500'
+              }}>
+                {metric.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Performance Rating */}
+        <div style={{
+          background: 'white',
+          borderRadius: '20px',
+          padding: '30px',
+          marginBottom: '40px',
+          boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
+          textAlign: 'center'
+        }}>
+          <h2 style={{
+            fontSize: '1.5rem',
+            fontWeight: '600',
+            color: '#2d3748',
+            margin: '0 0 20px 0',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px'
+          }}>
+            📈 Team Performance Rating
+          </h2>
+          
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '12px',
+            background: performance.color,
+            color: 'white',
+            padding: '16px 32px',
+            borderRadius: '50px',
+            fontSize: '1.2rem',
+            fontWeight: '600',
+            boxShadow: `0 8px 32px ${performance.color}40`,
+            marginBottom: '16px'
+          }}>
+            <span style={{ fontSize: '1.5rem' }}>{performance.emoji}</span>
+            {performance.rating}
+          </div>
+          
+          <p style={{
+            fontSize: '1rem',
+            color: '#718096',
+            margin: '0',
+            maxWidth: '600px',
+            marginLeft: 'auto',
+            marginRight: 'auto',
+            lineHeight: '1.6'
+          }}>
+            Based on your team's average daily performance and consistency metrics
+          </p>
+        </div>
+
+        {/* Top Performer & Activity Summary */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : '1fr',
+          gap: '30px',
+          marginBottom: '40px'
+        }}>
+          {/* Top Performer */}
+          <div style={{
+            background: 'white',
+            borderRadius: '20px',
+            padding: '30px',
+            boxShadow: '0 20px 40px rgba(0,0,0,0.15)'
+          }}>
+            <h3 style={{
+              fontSize: '1.3rem',
+              fontWeight: '600',
+              color: '#2d3748',
+              margin: '0 0 20px 0',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px'
+            }}>
+              🏆 Top Performer
+            </h3>
+            
+            {topPerformer ? (
+              <div>
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '16px',
+                  marginBottom: '20px'
+                }}>
+                  <div style={{
+                    width: '60px',
+                    height: '60px',
+                    background: 'linear-gradient(135deg, #fa709a, #fee140)',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '1.5rem',
+                    boxShadow: '0 4px 16px rgba(250, 112, 154, 0.3)'
+                  }}>
+                    🥇
+                  </div>
+                  <div>
+                    <h4 style={{
+                      fontSize: '1.2rem',
+                      fontWeight: '600',
+                      color: '#2d3748',
+                      margin: '0 0 4px 0'
+                    }}>
+                      {topPerformer.firstName} {topPerformer.lastInitial}
+                    </h4>
+                    <p style={{
+                      fontSize: '0.9rem',
+                      color: '#718096',
+                      margin: '0'
+                    }}>
+                      {topPerformer.teamName}
+                    </p>
+                  </div>
+                </div>
+                
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, 1fr)',
+                  gap: '12px'
+                }}>
+                  <div style={{
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    padding: '16px',
+                    textAlign: 'center',
+                    border: '1px solid #e2e8f0'
+                  }}>
+                    <div style={{
+                      fontSize: '1.3rem',
+                      fontWeight: '700',
+                      color: '#6f42c1',
+                      marginBottom: '4px'
+                    }}>
+                      {topPerformer.totalPoints}
+                    </div>
+                    <div style={{
+                      fontSize: '0.8rem',
+                      color: '#718096',
+                      fontWeight: '500'
+                    }}>
+                      Total Points
+                    </div>
+                  </div>
+                  
+                  <div style={{
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    padding: '16px',
+                    textAlign: 'center',
+                    border: '1px solid #e2e8f0'
+                  }}>
+                    <div style={{
+                      fontSize: '1.3rem',
+                      fontWeight: '700',
+                      color: '#8e44ad',
+                      marginBottom: '4px'
+                    }}>
+                      {topPerformer.entryCount}
+                    </div>
+                    <div style={{
+                      fontSize: '0.8rem',
+                      color: '#718096',
+                      fontWeight: '500'
+                    }}>
+                      Entries
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div style={{
+                textAlign: 'center',
+                color: '#718096',
+                padding: '20px'
+              }}>
+                <div style={{ fontSize: '2rem', marginBottom: '12px' }}>📊</div>
+                <p style={{ margin: '0' }}>No data available yet</p>
+              </div>
+            )}
+          </div>
+
+          {/* Activity Summary */}
+          <div style={{
+            background: 'white',
+            borderRadius: '20px',
+            padding: '30px',
+            boxShadow: '0 20px 40px rgba(0,0,0,0.15)'
+          }}>
+            <h3 style={{
+              fontSize: '1.3rem',
+              fontWeight: '600',
+              color: '#2d3748',
+              margin: '0 0 20px 0',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px'
+            }}>
+              📅 Recent Activity
+            </h3>
+            
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '16px',
+              marginBottom: '20px'
+            }}>
+              <div style={{
+                width: '60px',
+                height: '60px',
+                background: 'linear-gradient(135deg, #43e97b, #38f9d7)',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '1.5rem',
+                boxShadow: '0 4px 16px rgba(67, 233, 123, 0.3)'
+              }}>
+                📈
+              </div>
+              <div>
+                <h4 style={{
+                  fontSize: '1.2rem',
+                  fontWeight: '600',
+                  color: '#2d3748',
+                  margin: '0 0 4px 0'
+                }}>
+                  {recentActivity} Active
+                </h4>
+                <p style={{
+                  fontSize: '0.9rem',
+                  color: '#718096',
+                  margin: '0'
+                }}>
+                  Clients active in the last 7 days
+                </p>
+              </div>
+            </div>
+            
+            <div style={{
+              background: '#f8fafc',
+              borderRadius: '12px',
+              padding: '16px',
+              border: '1px solid #e2e8f0'
+            }}>
+              <div style={{
+                fontSize: '0.9rem',
+                color: '#4a5568',
+                lineHeight: '1.6',
+                marginBottom: '12px'
+              }}>
+                Activity Insights:
+              </div>
+              <ul style={{
+                margin: '0',
+                paddingLeft: '20px',
+                fontSize: '0.85rem',
+                color: '#718096',
+                lineHeight: '1.5'
+              }}>
+                <li>{recentActivity} out of {totalClients} clients logged entries this week</li>
+                <li>Team maintains an average of {averagePointsPerDay} points per day</li>
+                <li>Current team streak: {teamStreak} days</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
