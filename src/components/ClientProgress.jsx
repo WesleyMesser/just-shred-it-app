@@ -2,7 +2,7 @@ import React from 'react';
 
 const ClientProgress = ({ entries, onBack }) => {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #17a2b8', borderRadius: '8px', backgroundColor: '#f8f9fa', color: 'black' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #17a2b8', borderRadius: '8px', backgroundColor: '#f8f4ff', color: 'black' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
         <h2 style={{ color: '#17a2b8', margin: 0 }}>Your Progress</h2>
         <button onClick={onBack}
@@ -111,7 +111,7 @@ const ClientProgress = ({ entries, onBack }) => {
                   
                   {/* Special Events */}
                   {Object.entries(entry.specialEvents).some(([key, value]) => value) && (
-                    <div style={{ marginTop: '10px', padding: '8px', backgroundColor: '#f8f9fa', borderRadius: '4px' }}>
+                    <div style={{ marginTop: '10px', padding: '8px', backgroundColor: '#f8f4ff', borderRadius: '4px' }}>
                       <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#6c757d', marginBottom: '5px' }}>Special Events:</div>
                       {Object.entries(entry.specialEvents).map(([key, value]) => 
                         value && (

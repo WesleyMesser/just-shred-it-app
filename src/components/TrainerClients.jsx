@@ -52,7 +52,7 @@ const TrainerClients = ({ clients, onBack }) => {
   clientsWithStats.sort((a, b) => b.stats.totalPoints - a.stats.totalPoints);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #28a745', borderRadius: '8px', backgroundColor: '#f8f9fa', color: 'black' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', padding: '20px', border: '2px solid #28a745', borderRadius: '8px', backgroundColor: '#f8f4ff', color: 'black' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '20px' }}>
         <h2 style={{ color: '#28a745', margin: 0 }}>My Clients</h2>
         <button onClick={onBack}
@@ -117,19 +117,19 @@ const TrainerClients = ({ clients, onBack }) => {
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', marginBottom: '15px' }}>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f9fa', borderRadius: '6px' }}>
+                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f4ff', borderRadius: '6px' }}>
                     <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#28a745' }}>{client.stats.totalPoints}</div>
                     <div style={{ fontSize: '12px', color: '#6c757d' }}>Total Points</div>
                   </div>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f9fa', borderRadius: '6px' }}>
+                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f4ff', borderRadius: '6px' }}>
                     <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#17a2b8' }}>{client.stats.averagePoints}</div>
                     <div style={{ fontSize: '12px', color: '#6c757d' }}>Average</div>
                   </div>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f9fa', borderRadius: '6px' }}>
+                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f4ff', borderRadius: '6px' }}>
                     <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#ffc107' }}>{client.stats.bestDay}</div>
                     <div style={{ fontSize: '12px', color: '#6c757d' }}>Best Day</div>
                   </div>
-                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f9fa', borderRadius: '6px' }}>
+                  <div style={{ textAlign: 'center', padding: '10px', backgroundColor: '#f8f4ff', borderRadius: '6px' }}>
                     <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#dc3545' }}>{client.stats.streak}</div>
                     <div style={{ fontSize: '12px', color: '#6c757d' }}>Day Streak</div>
                   </div>

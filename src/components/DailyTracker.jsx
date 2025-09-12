@@ -88,7 +88,7 @@ const DailyTracker = ({
       }}>
         {/* Date */}
         <div style={{ 
-          backgroundColor: '#f8f9fa', 
+          backgroundColor: '#f8f4ff', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -115,7 +115,7 @@ const DailyTracker = ({
       
         {/* Satiety Scale */}
         <div style={{ 
-          backgroundColor: '#f8f9fa', 
+          backgroundColor: '#f8f4ff', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -155,7 +155,7 @@ const DailyTracker = ({
       
         {/* Daily Habits */}
         <div style={{ 
-          backgroundColor: '#f8f9fa', 
+          backgroundColor: '#f8f4ff', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -237,7 +237,7 @@ const DailyTracker = ({
       
         {/* Workout Section */}
         <div style={{ 
-          backgroundColor: '#f8f9fa', 
+          backgroundColor: '#f8f4ff', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -289,7 +289,7 @@ const DailyTracker = ({
       
         {/* Weekly Bonus */}
         <div style={{ 
-          backgroundColor: '#f8f9fa', 
+          backgroundColor: '#f8f4ff', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
@@ -328,7 +328,7 @@ const DailyTracker = ({
 
         {/* Special Events */}
         <div style={{ 
-          backgroundColor: '#f8f9fa', 
+          backgroundColor: '#f8f4ff', 
           padding: '20px', 
           borderRadius: '8px',
           border: '1px solid #e9ecef'
