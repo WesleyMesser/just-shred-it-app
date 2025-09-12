@@ -1042,7 +1042,7 @@ function App() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {userRole === 'client' && (
                 <>
-                  <button onClick={() => setShowDailyTracker(true)}
+                  <button onClick={handleDailyTracker}
                           style={{
                             padding: '12px 16px',
                             backgroundColor: showDailyTracker ? '#6f42c1' : 'transparent',
@@ -1056,7 +1056,7 @@ function App() {
                           }}>
                     📊 Daily Tracker
                   </button>
-                  <button onClick={fetchClientProgress}
+                  <button onClick={handleClientProgress}
                           style={{
                             padding: '12px 16px',
                             backgroundColor: showClientProgress ? '#6f42c1' : 'transparent',
@@ -1070,7 +1070,7 @@ function App() {
                           }}>
                     📈 My Progress
                   </button>
-                  <button onClick={fetchTeamRankings}
+                  <button onClick={handleTeamRankings}
                           style={{
                             padding: '12px 16px',
                             backgroundColor: showTeamRankings ? '#6f42c1' : 'transparent',
@@ -1089,7 +1089,7 @@ function App() {
               
               {userRole === 'trainer' && (
                 <>
-                  <button onClick={fetchTrainerClients}
+                  <button onClick={handleTrainerClients}
                           style={{
                             padding: '12px 16px',
                             backgroundColor: showTrainerClients ? '#6f42c1' : 'transparent',
@@ -1103,7 +1103,7 @@ function App() {
                           }}>
                     👥 My Clients
                   </button>
-                  <button onClick={fetchTeamProgress}
+                  <button onClick={handleTeamProgress}
                           style={{
                             padding: '12px 16px',
                             backgroundColor: showTeamProgress ? '#6f42c1' : 'transparent',
