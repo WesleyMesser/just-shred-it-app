@@ -1,7 +1,7 @@
 import { db, auth } from './firebase';
 import { collection, addDoc, doc, getDoc, setDoc, getDocs } from 'firebase/firestore';
 import { sendPasswordResetEmail, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from 'firebase/auth';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './App.css';
 
 // Import components
@@ -24,15 +24,20 @@ function App() {
   
   // Minimum loading time utility
   const MIN_LOADING_TIME = 800; // 800ms minimum loading time
+  const loadingStartTime = useRef(null);
   
   const setLoadingWithMinimumTime = (loading) => {
     if (loading) {
+      loadingStartTime.current = Date.now();
       setIsLoading(true);
     } else {
-      // Ensure minimum loading time has passed
+      const elapsed = Date.now() - loadingStartTime.current;
+      const remainingTime = Math.max(0, MIN_LOADING_TIME - elapsed);
+      
+      // Wait for the remaining minimum time, or immediately if already past minimum
       setTimeout(() => {
         setIsLoading(false);
-      }, MIN_LOADING_TIME);
+      }, remainingTime);
     }
   };
 
@@ -66,8 +71,9 @@ function App() {
           setTimeout(() => playTone(783.99, 0.1, 'sine'), 100); // G5
           break;
         case 'click':
-          // Soft click sound
-          playTone(800, 0.05, 'square');
+          // Soft harmonic click sound
+          playTone(660, 0.08, 'sine'); // A5 - more pleasant
+          setTimeout(() => playTone(880, 0.06, 'sine'), 20); // A6 - harmonic
           break;
         case 'error':
           // Descending error sound
