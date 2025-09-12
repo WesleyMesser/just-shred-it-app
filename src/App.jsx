@@ -22,6 +22,74 @@ function App() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   
+  // Minimum loading time utility
+  const MIN_LOADING_TIME = 800; // 800ms minimum loading time
+  
+  const setLoadingWithMinimumTime = (loading) => {
+    if (loading) {
+      setIsLoading(true);
+    } else {
+      // Ensure minimum loading time has passed
+      setTimeout(() => {
+        setIsLoading(false);
+      }, MIN_LOADING_TIME);
+    }
+  };
+
+  // Sound effects utility
+  const playSound = (type) => {
+    try {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      
+      const playTone = (frequency, duration, type = 'sine') => {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+        oscillator.type = type;
+        
+        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + duration);
+      };
+
+      switch (type) {
+        case 'success':
+          // Pleasant ascending chord
+          playTone(523.25, 0.1, 'sine'); // C5
+          setTimeout(() => playTone(659.25, 0.1, 'sine'), 50); // E5
+          setTimeout(() => playTone(783.99, 0.1, 'sine'), 100); // G5
+          break;
+        case 'click':
+          // Soft click sound
+          playTone(800, 0.05, 'square');
+          break;
+        case 'error':
+          // Descending error sound
+          playTone(400, 0.2, 'sawtooth');
+          setTimeout(() => playTone(300, 0.2, 'sawtooth'), 100);
+          break;
+        case 'loading':
+          // Gentle loading sound
+          playTone(440, 0.3, 'sine');
+          break;
+        case 'notification':
+          // Soft notification
+          playTone(660, 0.1, 'sine');
+          setTimeout(() => playTone(880, 0.1, 'sine'), 80);
+          break;
+      }
+    } catch (error) {
+      // Silently fail if audio context is not supported
+      console.log('Audio not supported');
+    }
+  };
+  
   // UI state
   const [showWelcome, setShowWelcome] = useState(true);
   const [showClientLogin, setShowClientLogin] = useState(false);
@@ -224,12 +292,13 @@ function App() {
 
   const createUser = async () => {
     clearMessages();
-    setIsLoading(true);
+    setLoadingWithMinimumTime(true);
+    playSound('loading');
     
     // Validate form data
     const formType = showNewTrainer ? 'newTrainer' : 'newClient';
     if (!validateFormData(formType)) {
-      setIsLoading(false);
+      setLoadingWithMinimumTime(false);
       return;
     }
     
@@ -264,6 +333,7 @@ function App() {
       
       await setDoc(doc(db, 'users', user.uid), userData);
       setMessage(`${userRole.charAt(0).toUpperCase() + userRole.slice(1)} account created successfully!`);
+      playSound('success');
       
       // Clear form
       setFirstName('');
@@ -299,17 +369,18 @@ function App() {
       setError(errorMessage);
       setMessage('');
     } finally {
-      setIsLoading(false);
+      setLoadingWithMinimumTime(false);
     }
   };
 
   const loginUser = async (email, password, role) => {
     clearMessages();
-    setIsLoading(true);
+    setLoadingWithMinimumTime(true);
+    playSound('loading');
     
     // Validate form data
     if (!validateFormData('login')) {
-      setIsLoading(false);
+      setLoadingWithMinimumTime(false);
       return;
     }
     
@@ -325,6 +396,7 @@ function App() {
         const userData = userDoc.data();
         if (userData.role === role) {
           setMessage(`Welcome back, ${userData.firstName}!`);
+          playSound('success');
           setTimeout(() => {
             setShowWelcome(false);
             setShowClientLogin(false);
@@ -336,11 +408,13 @@ function App() {
           }, 3000);
         } else {
           setMessage(`This account is registered as a ${userData.role}, not a ${role}.`);
+          playSound('error');
           await signOut(auth);
         }
       }
     } catch (error) {
       console.error('Login error:', error);
+      playSound('error');
       let errorMessage = 'Login failed. ';
       
       if (error.code === 'auth/user-not-found') {
@@ -359,7 +433,7 @@ function App() {
       setMessage('');
     } finally {
       setLoggingIn(false);
-      setIsLoading(false);
+      setLoadingWithMinimumTime(false);
     }
   };
 
@@ -446,12 +520,14 @@ function App() {
     if (!user) return;
     
     clearMessages();
-    setIsLoading(true);
+    setLoadingWithMinimumTime(true);
+    playSound('loading');
     
     // Validate daily entry
     if (!dailyDate) {
       setError('Please select a date for your entry.');
-      setIsLoading(false);
+      playSound('error');
+      setLoadingWithMinimumTime(false);
       return;
     }
     
@@ -459,7 +535,8 @@ function App() {
     const today = new Date().toISOString().split('T')[0];
     if (dailyDate === today) {
       setError('You can only submit one entry per day. Please select a different date.');
-      setIsLoading(false);
+      playSound('error');
+      setLoadingWithMinimumTime(false);
       return;
     }
     
@@ -485,6 +562,7 @@ function App() {
       
       await addDoc(collection(db, 'users', user.uid, 'daily_entries'), dailyData);
       setMessage(`Daily entry saved successfully! Total points: ${dailyData.totalPoints}`);
+      playSound('success');
       
       // Clear form
       setDailyDate(new Date().toISOString().split('T')[0]);
@@ -512,9 +590,10 @@ function App() {
     } catch (error) {
       console.error('Error saving daily entry:', error);
       setError(`Error saving daily entry: ${error.message}`);
+      playSound('error');
       setMessage('');
     } finally {
-      setIsLoading(false);
+      setLoadingWithMinimumTime(false);
     }
   };
 
@@ -745,6 +824,7 @@ function App() {
   // Dashboard navigation handlers with radio-style behavior
   const handleDailyTracker = () => {
     clearMessages();
+    playSound('click');
     setShowDashboard(false);
     setShowDailyTracker(true);
     setShowClientProgress(false);
@@ -755,6 +835,7 @@ function App() {
 
   const handleClientProgress = () => {
     clearMessages();
+    playSound('click');
     setShowDashboard(false);
     setShowDailyTracker(false);
     setShowClientProgress(true);
@@ -766,6 +847,7 @@ function App() {
 
   const handleTeamRankings = () => {
     clearMessages();
+    playSound('click');
     setShowDashboard(false);
     setShowDailyTracker(false);
     setShowClientProgress(false);
@@ -777,6 +859,7 @@ function App() {
 
   const handleTrainerClients = () => {
     clearMessages();
+    playSound('click');
     setShowDashboard(false);
     setShowDailyTracker(false);
     setShowClientProgress(false);
@@ -788,6 +871,7 @@ function App() {
 
   const handleTeamProgress = () => {
     clearMessages();
+    playSound('click');
     setShowDashboard(false);
     setShowDailyTracker(false);
     setShowClientProgress(false);
@@ -799,6 +883,7 @@ function App() {
 
   const handleBackToDashboard = () => {
     clearMessages();
+    playSound('click');
     setShowDashboard(true);
     setShowDailyTracker(false);
     setShowClientProgress(false);
