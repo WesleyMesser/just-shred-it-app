@@ -46,7 +46,8 @@ const LoginForms = ({
     border: '1px solid #ccc',
     borderRadius: '6px',
     fontSize: '16px', // Prevents zoom on iOS
-    minHeight: '44px' // Touch-friendly
+    minHeight: '44px', // Touch-friendly
+    backgroundColor: '#fefeff'
   };
 
   const buttonStyle = {
@@ -76,7 +77,7 @@ const LoginForms = ({
       <div style={{ 
         textAlign: 'center', 
         padding: '20px', 
-        backgroundColor: 'white',
+          backgroundColor: '#f8f4ff',
         borderRadius: '8px',
         boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
         border: '2px solid #007bff'
@@ -177,7 +178,7 @@ const LoginForms = ({
       <div style={{ 
         textAlign: 'center', 
         padding: '20px', 
-        backgroundColor: 'white',
+          backgroundColor: '#f8f4ff',
         borderRadius: '8px',
         boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
         border: '2px solid #17a2b8'

@@ -27,7 +27,7 @@ const DailyTracker = ({
       padding: '30px', 
       border: '2px solid #6f42c1', 
       borderRadius: '12px', 
-      backgroundColor: 'white', 
+      backgroundColor: '#f8f4ff', 
       color: 'black',
       maxWidth: '800px',
       width: '100%',
@@ -138,7 +138,7 @@ const DailyTracker = ({
                     width: '100%',
                     fontSize: '1rem',
                     minHeight: '44px',
-                    backgroundColor: 'white'
+                    backgroundColor: '#fefeff'
                   }}>
           <option value={1}>1. Dizzy/Shaky</option>
           <option value={2}>2. Irritable/Headache</option>
@@ -174,7 +174,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -190,7 +190,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -206,7 +206,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -222,7 +222,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -260,7 +260,7 @@ const DailyTracker = ({
                     width: '100%',
                     fontSize: '1rem',
                     minHeight: '44px',
-                    backgroundColor: 'white'
+                    backgroundColor: '#fefeff'
                   }}>
             <option value="none">No workout</option>
             <option value="team">Team workout (40 points)</option>
@@ -274,7 +274,7 @@ const DailyTracker = ({
               gap: '12px', 
               marginTop: '15px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -314,7 +314,7 @@ const DailyTracker = ({
               width: '100%',
               fontSize: '1rem',
               minHeight: '44px',
-              backgroundColor: 'white'
+              backgroundColor: '#fefeff'
             }}
           >
             <option value="">Select weekly bonus...</option>
@@ -349,7 +349,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -369,7 +369,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -389,7 +389,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -409,7 +409,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',
@@ -429,7 +429,7 @@ const DailyTracker = ({
               alignItems: 'center', 
               gap: '12px',
               padding: '12px',
-              backgroundColor: 'white',
+              backgroundColor: '#f8f4ff',
               borderRadius: '6px',
               border: '1px solid #dee2e6',
               cursor: 'pointer',

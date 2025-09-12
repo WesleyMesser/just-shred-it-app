@@ -754,7 +754,7 @@ function App() {
   });
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f5f0ff' }}>
       <h1 style={{ 
         textAlign: 'center', 
         padding: '20px', 
@@ -975,14 +975,14 @@ function App() {
           left: 0, 
           right: 0, 
           bottom: 0, 
-          backgroundColor: 'rgba(0,0,0,0.5)', 
+          backgroundColor: 'rgba(111, 66, 193, 0.3)', 
           display: 'flex', 
           justifyContent: 'center', 
           alignItems: 'center', 
           zIndex: 2000 
         }}>
           <div style={{ 
-            backgroundColor: 'white', 
+            backgroundColor: '#fefeff', 
             padding: '30px', 
             borderRadius: '8px', 
             textAlign: 'center',
@@ -992,7 +992,7 @@ function App() {
               width: '40px', 
               height: '40px', 
               border: '4px solid #f3f3f3', 
-              borderTop: '4px solid #007bff', 
+              borderTop: '4px solid #6f42c1', 
               borderRadius: '50%', 
               animation: 'spin 1s linear infinite',
               margin: '0 auto 15px'

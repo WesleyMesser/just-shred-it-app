@@ -20,7 +20,7 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
         <div style={{ 
           textAlign: 'center', 
           padding: '20px', 
-          backgroundColor: 'white',
+          backgroundColor: '#f8f4ff',
           borderRadius: '8px',
           boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
           border: '2px solid #6f42c1'
@@ -64,7 +64,7 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
         <div style={{ 
           textAlign: 'center', 
           padding: '20px', 
-          backgroundColor: 'white',
+          backgroundColor: '#f8f4ff',
           borderRadius: '8px',
           boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
           border: '2px solid #8e44ad'
