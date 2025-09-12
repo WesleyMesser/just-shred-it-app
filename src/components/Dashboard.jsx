@@ -6,14 +6,14 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
       display: 'flex', 
       flexDirection: 'column', 
       alignItems: 'center', 
-      margin: '20px auto', 
-      padding: '20px', 
+      margin: '10px auto', 
+      padding: '15px', 
       border: '2px solid #007bff', 
       borderRadius: '12px', 
       backgroundColor: 'white',
       color: 'black', 
       maxWidth: '800px',
-      width: '100%',
+      width: '95%',
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
     }}>
       <h1 style={{ 
@@ -34,110 +34,139 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
       </p>
       
       {userRole === 'client' && (
-        <div style={{ textAlign: 'center' }}>
-          <h2 style={{ color: '#28a745', marginBottom: '20px' }}>Ready to track your daily habits?</h2>
+        <div style={{ textAlign: 'center', width: '100%' }}>
+          <h2 style={{ 
+            color: '#28a745', 
+            marginBottom: '20px',
+            fontSize: 'clamp(1.1rem, 3.5vw, 1.4rem)'
+          }}>
+            Ready to track your daily habits?
+          </h2>
           <button onClick={onStartDailyTracker}
-                  style={{ padding: '15px 30px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '16px', fontWeight: 'bold', marginBottom: '20px' }}>
-            Start Daily Habit Tracker
+                  style={{ 
+                    padding: '15px 20px', 
+                    backgroundColor: '#28a745', 
+                    color: 'white', 
+                    border: 'none', 
+                    borderRadius: '8px', 
+                    cursor: 'pointer', 
+                    fontSize: 'clamp(1rem, 3vw, 1.1rem)', 
+                    fontWeight: 'bold', 
+                    marginBottom: '20px',
+                    width: '100%',
+                    maxWidth: '300px',
+                    minHeight: '50px'
+                  }}>
+            🏃‍♀️ Start Daily Habit Tracker
           </button>
           <div style={{ 
             display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
-            gap: '15px', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', 
+            gap: '10px', 
             justifyContent: 'center', 
             width: '100%',
-            maxWidth: '500px'
+            maxWidth: '600px'
           }}>
             <button onClick={onViewProgress}
                     style={{ 
-                      padding: '12px 20px', 
+                      padding: '12px 15px', 
                       backgroundColor: '#17a2b8', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 
                       cursor: 'pointer',
-                      fontSize: '1rem',
+                      fontSize: 'clamp(0.9rem, 2.5vw, 1rem)',
                       fontWeight: 'bold',
-                      minHeight: '44px'
+                      minHeight: '44px',
+                      width: '100%'
                     }}>
-              View My Progress
+              📊 My Progress
             </button>
             <button onClick={onTeamRankings}
                     style={{ 
-                      padding: '12px 20px', 
+                      padding: '12px 15px', 
                       backgroundColor: '#ffc107', 
                       color: 'black', 
                       border: 'none', 
                       borderRadius: '6px', 
                       cursor: 'pointer',
-                      fontSize: '1rem',
+                      fontSize: 'clamp(0.9rem, 2.5vw, 1rem)',
                       fontWeight: 'bold',
-                      minHeight: '44px'
+                      minHeight: '44px',
+                      width: '100%'
                     }}>
-              Team Rankings
+              🏆 Rankings
             </button>
           </div>
         </div>
       )}
       
       {userRole === 'trainer' && (
-        <div style={{ textAlign: 'center' }}>
-          <h2 style={{ color: '#17a2b8', marginBottom: '20px' }}>Trainer Dashboard</h2>
+        <div style={{ textAlign: 'center', width: '100%' }}>
+          <h2 style={{ 
+            color: '#17a2b8', 
+            marginBottom: '20px',
+            fontSize: 'clamp(1.1rem, 3.5vw, 1.4rem)'
+          }}>
+            Trainer Dashboard
+          </h2>
           <div style={{ 
             display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
-            gap: '15px', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', 
+            gap: '10px', 
             justifyContent: 'center', 
             width: '100%',
-            maxWidth: '500px'
+            maxWidth: '600px'
           }}>
             <button onClick={onViewClients}
                     style={{ 
-                      padding: '12px 20px', 
+                      padding: '12px 15px', 
                       backgroundColor: '#17a2b8', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 
                       cursor: 'pointer',
-                      fontSize: '1rem',
+                      fontSize: 'clamp(0.9rem, 2.5vw, 1rem)',
                       fontWeight: 'bold',
-                      minHeight: '44px'
+                      minHeight: '44px',
+                      width: '100%'
                     }}>
-              View My Clients
+              👥 My Clients
             </button>
             <button onClick={onTeamProgress}
                     style={{ 
-                      padding: '12px 20px', 
+                      padding: '12px 15px', 
                       backgroundColor: '#28a745', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 
                       cursor: 'pointer',
-                      fontSize: '1rem',
+                      fontSize: 'clamp(0.9rem, 2.5vw, 1rem)',
                       fontWeight: 'bold',
-                      minHeight: '44px'
+                      minHeight: '44px',
+                      width: '100%'
                     }}>
-              Team Progress
+              📈 Team Progress
             </button>
           </div>
         </div>
       )}
       
       <button onClick={onLogout} style={{ 
-        padding: '12px 24px', 
+        padding: '12px 20px', 
         backgroundColor: '#dc3545', 
         color: 'white', 
         border: 'none', 
         borderRadius: '6px', 
         cursor: 'pointer', 
-        marginTop: '30px',
-        fontSize: '1rem',
+        marginTop: '20px',
+        fontSize: 'clamp(0.9rem, 2.5vw, 1rem)',
         fontWeight: 'bold',
         minHeight: '44px',
         width: '100%',
-        maxWidth: '200px'
+        maxWidth: '250px'
       }}>
-        Logout
+        🚪 Logout
       </button>
     </div>
   );
