@@ -102,7 +102,7 @@ const LoginForms = ({
               <button onClick={() => onLogin(loginEmail, loginPassword, 'client')} disabled={loggingIn || isLoading}
                       style={{ 
                         ...buttonStyle, 
-                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#007bff', 
+                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#6f42c1', 
                         color: 'white',
                         cursor: (loggingIn || isLoading) ? 'not-allowed' : 'pointer'
                       }}>
@@ -162,7 +162,7 @@ const LoginForms = ({
               <button onClick={onCreateUser} disabled={isLoading}
                       style={{ 
                         ...buttonStyle, 
-                        backgroundColor: isLoading ? '#6c757d' : '#28a745', 
+                        backgroundColor: isLoading ? '#6c757d' : '#f7dc6f', 
                         color: 'white',
                         cursor: isLoading ? 'not-allowed' : 'pointer'
                       }}>
@@ -203,7 +203,7 @@ const LoginForms = ({
               <button onClick={() => onLogin(loginEmail, loginPassword, 'trainer')} disabled={loggingIn || isLoading}
                       style={{ 
                         ...buttonStyle, 
-                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#17a2b8', 
+                        backgroundColor: (loggingIn || isLoading) ? '#6c757d' : '#8e44ad', 
                         color: 'white',
                         cursor: (loggingIn || isLoading) ? 'not-allowed' : 'pointer'
                       }}>
@@ -242,8 +242,8 @@ const LoginForms = ({
               <button onClick={onCreateUser} disabled={isLoading}
                       style={{ 
                         ...buttonStyle, 
-                        backgroundColor: isLoading ? '#6c757d' : '#ffc107', 
-                        color: isLoading ? 'white' : 'black',
+                        backgroundColor: isLoading ? '#6c757d' : '#f7dc6f', 
+                        color: isLoading ? 'white' : '#2c3e50',
                         cursor: isLoading ? 'not-allowed' : 'pointer'
                       }}>
                 {isLoading ? 'Creating Account...' : 'Create Trainer Account'}

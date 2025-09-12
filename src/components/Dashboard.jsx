@@ -8,7 +8,7 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
       alignItems: 'center', 
       margin: '10px auto', 
       padding: '15px', 
-      border: '2px solid #007bff', 
+      border: '2px solid #6f42c1', 
       borderRadius: '12px', 
       backgroundColor: 'white',
       color: 'black', 
@@ -17,7 +17,7 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
     }}>
       <h1 style={{ 
-        color: '#007bff', 
+        color: '#6f42c1', 
         marginBottom: '10px', 
         fontSize: 'clamp(1.2rem, 4vw, 1.8rem)',
         textAlign: 'center',
@@ -36,7 +36,7 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
       {userRole === 'client' && (
         <div style={{ textAlign: 'center', width: '100%' }}>
           <h2 style={{ 
-            color: '#28a745', 
+            color: '#6f42c1', 
             marginBottom: '20px',
             fontSize: 'clamp(1.1rem, 3.5vw, 1.4rem)'
           }}>
@@ -45,7 +45,7 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
           <button onClick={onStartDailyTracker}
                   style={{ 
                     padding: '15px 20px', 
-                    backgroundColor: '#28a745', 
+                    backgroundColor: '#6f42c1', 
                     color: 'white', 
                     border: 'none', 
                     borderRadius: '8px', 
@@ -70,7 +70,7 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
             <button onClick={onViewProgress}
                     style={{ 
                       padding: '12px 15px', 
-                      backgroundColor: '#17a2b8', 
+                      backgroundColor: '#8e44ad', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 
@@ -85,8 +85,8 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
             <button onClick={onTeamRankings}
                     style={{ 
                       padding: '12px 15px', 
-                      backgroundColor: '#ffc107', 
-                      color: 'black', 
+                      backgroundColor: '#f7dc6f', 
+                      color: '#2c3e50', 
                       border: 'none', 
                       borderRadius: '6px', 
                       cursor: 'pointer',
@@ -104,7 +104,7 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
       {userRole === 'trainer' && (
         <div style={{ textAlign: 'center', width: '100%' }}>
           <h2 style={{ 
-            color: '#17a2b8', 
+            color: '#8e44ad', 
             marginBottom: '20px',
             fontSize: 'clamp(1.1rem, 3.5vw, 1.4rem)'
           }}>
@@ -121,7 +121,7 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
             <button onClick={onViewClients}
                     style={{ 
                       padding: '12px 15px', 
-                      backgroundColor: '#17a2b8', 
+                      backgroundColor: '#8e44ad', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 
@@ -136,8 +136,8 @@ const Dashboard = ({ user, userRole, onStartDailyTracker, onViewProgress, onView
             <button onClick={onTeamProgress}
                     style={{ 
                       padding: '12px 15px', 
-                      backgroundColor: '#28a745', 
-                      color: 'white', 
+                      backgroundColor: '#f7dc6f', 
+                      color: '#2c3e50', 
                       border: 'none', 
                       borderRadius: '6px', 
                       cursor: 'pointer',

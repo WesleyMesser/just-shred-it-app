@@ -23,14 +23,14 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
           backgroundColor: 'white',
           borderRadius: '8px',
           boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-          border: '2px solid #007bff'
+          border: '2px solid #6f42c1'
         }}>
-          <h3 style={{ color: '#007bff', marginBottom: '20px', fontSize: '1.3rem' }}>Client Portal</h3>
+          <h3 style={{ color: '#6f42c1', marginBottom: '20px', fontSize: '1.3rem' }}>Client Portal</h3>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
             <button onClick={onClientLogin}
                     style={{ 
                       padding: '12px 24px', 
-                      backgroundColor: '#007bff', 
+                      backgroundColor: '#6f42c1', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 
@@ -45,7 +45,7 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
             <button onClick={onNewClient}
                     style={{ 
                       padding: '12px 24px', 
-                      backgroundColor: '#28a745', 
+                      backgroundColor: '#f7dc6f', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 
@@ -67,14 +67,14 @@ const WelcomePage = ({ onClientLogin, onTrainerLogin, onNewClient, onNewTrainer 
           backgroundColor: 'white',
           borderRadius: '8px',
           boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-          border: '2px solid #17a2b8'
+          border: '2px solid #8e44ad'
         }}>
-          <h3 style={{ color: '#17a2b8', marginBottom: '20px', fontSize: '1.3rem' }}>Trainer Portal</h3>
+          <h3 style={{ color: '#8e44ad', marginBottom: '20px', fontSize: '1.3rem' }}>Trainer Portal</h3>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
             <button onClick={onTrainerLogin}
                     style={{ 
                       padding: '12px 24px', 
-                      backgroundColor: '#17a2b8', 
+                      backgroundColor: '#8e44ad', 
                       color: 'white', 
                       border: 'none', 
                       borderRadius: '6px', 

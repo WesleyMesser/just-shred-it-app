@@ -759,7 +759,7 @@ function App() {
         textAlign: 'center', 
         padding: '20px', 
         margin: '0', 
-        backgroundColor: '#007bff', 
+        backgroundColor: '#6f42c1', 
         color: 'white',
         fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
         fontWeight: 'bold'

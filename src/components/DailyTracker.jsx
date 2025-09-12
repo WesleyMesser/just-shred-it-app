@@ -25,7 +25,7 @@ const DailyTracker = ({
       alignItems: 'center', 
       margin: '20px auto', 
       padding: '30px', 
-      border: '2px solid #007bff', 
+      border: '2px solid #6f42c1', 
       borderRadius: '12px', 
       backgroundColor: 'white', 
       color: 'black',
@@ -43,7 +43,7 @@ const DailyTracker = ({
         gap: '10px'
       }}>
         <h2 style={{ 
-          color: '#007bff', 
+          color: '#6f42c1', 
           margin: 0, 
           fontSize: 'clamp(1.3rem, 4vw, 1.8rem)',
           fontWeight: 'bold'
@@ -105,7 +105,7 @@ const DailyTracker = ({
           <input type="date" value={dailyDate} onChange={(e) => setDailyDate(e.target.value)}
                  style={{ 
                    padding: '12px', 
-                   border: '2px solid #007bff', 
+                   border: '2px solid #6f42c1', 
                    borderRadius: '6px', 
                    width: '100%',
                    fontSize: '1rem',
@@ -133,7 +133,7 @@ const DailyTracker = ({
           <select value={satiety} onChange={(e) => setSatiety(Number(e.target.value))} 
                   style={{ 
                     padding: '12px', 
-                    border: '2px solid #007bff', 
+                    border: '2px solid #6f42c1', 
                     borderRadius: '6px', 
                     width: '100%',
                     fontSize: '1rem',
@@ -181,7 +181,7 @@ const DailyTracker = ({
               fontSize: '1rem'
             }}>
               <input type="checkbox" checked={water} onChange={(e) => setWater(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#007bff' }} />
+                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
               <span><strong>💧 Water</strong> - Drank at least 64 ounces of water (30 points)</span>
             </label>
             
@@ -197,7 +197,7 @@ const DailyTracker = ({
               fontSize: '1rem'
             }}>
               <input type="checkbox" checked={fruitsVeggies} onChange={(e) => setFruitsVeggies(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#007bff' }} />
+                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
               <span><strong>🥕 Fruits & Vegetables</strong> - Ate at least 6 servings (30 points)</span>
             </label>
             
@@ -213,7 +213,7 @@ const DailyTracker = ({
               fontSize: '1rem'
             }}>
               <input type="checkbox" checked={nutritionChoice} onChange={(e) => setNutritionChoice(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#007bff' }} />
+                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
               <span><strong>🥗 Nutrition Choice</strong> - Made a good nutritional choice (20 points)</span>
             </label>
             
@@ -229,7 +229,7 @@ const DailyTracker = ({
               fontSize: '1rem'
             }}>
               <input type="checkbox" checked={rejuvenation} onChange={(e) => setRejuvenation(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#007bff' }} />
+                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
               <span><strong>🧘 Rejuvenation</strong> - Meditation or mindfulness (20 points)</span>
             </label>
           </div>
@@ -255,7 +255,7 @@ const DailyTracker = ({
           <select value={workout} onChange={(e) => setWorkout(e.target.value)} 
                   style={{ 
                     padding: '12px', 
-                    border: '2px solid #007bff', 
+                    border: '2px solid #6f42c1', 
                     borderRadius: '6px', 
                     width: '100%',
                     fontSize: '1rem',
@@ -281,7 +281,7 @@ const DailyTracker = ({
               fontSize: '1rem'
             }}>
               <input type="checkbox" checked={extraWorkout} onChange={(e) => setExtraWorkout(e.target.checked)} 
-                     style={{ transform: 'scale(1.3)', accentColor: '#007bff' }} />
+                     style={{ transform: 'scale(1.3)', accentColor: '#6f42c1' }} />
               <span><strong>Extra workout</strong> on team workout day (10 points)</span>
             </label>
           )}
@@ -309,7 +309,7 @@ const DailyTracker = ({
             onChange={(e) => setWeeklyBonus(e.target.value)}
             style={{
               padding: '12px',
-              border: '2px solid #007bff',
+              border: '2px solid #6f42c1',
               borderRadius: '6px',
               width: '100%',
               fontSize: '1rem',
@@ -450,13 +450,13 @@ const DailyTracker = ({
         <div style={{ 
           marginBottom: '25px', 
           padding: '20px', 
-          backgroundColor: '#e8f5e8', 
+          backgroundColor: '#f3e8ff', 
           borderRadius: '8px',
-          border: '2px solid #28a745',
+          border: '2px solid #6f42c1',
           textAlign: 'center'
         }}>
           <h3 style={{ 
-            color: '#155724', 
+            color: '#6f42c1', 
             margin: '0 0 10px 0',
             fontSize: '1.5rem',
             fontWeight: 'bold'
@@ -472,7 +472,7 @@ const DailyTracker = ({
         <button onClick={onSubmit} disabled={isLoading}
                 style={{ 
                   padding: '15px 30px', 
-                  backgroundColor: isLoading ? '#6c757d' : '#007bff', 
+                  backgroundColor: isLoading ? '#6c757d' : '#6f42c1', 
                   color: 'white', 
                   border: 'none', 
                   borderRadius: '8px', 
