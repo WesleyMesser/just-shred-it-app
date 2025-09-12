@@ -754,7 +754,7 @@ function App() {
   });
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f5f0ff' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#b376f5' }}>
       <h1 style={{ 
         textAlign: 'center', 
         padding: '20px', 
@@ -982,7 +982,7 @@ function App() {
           zIndex: 2000 
         }}>
           <div style={{ 
-            backgroundColor: '#fefeff', 
+            backgroundColor: '#b376f5', 
             padding: '30px', 
             borderRadius: '8px', 
             textAlign: 'center',

@@ -27,8 +27,8 @@ const DailyTracker = ({
       padding: '30px', 
       border: '2px solid #6f42c1', 
       borderRadius: '12px', 
-      backgroundColor: '#f8f4ff', 
-      color: 'black',
+      backgroundColor: '#b376f5', 
+      color: 'white',
       maxWidth: '800px',
       width: '100%',
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
@@ -138,7 +138,7 @@ const DailyTracker = ({
                     width: '100%',
                     fontSize: '1rem',
                     minHeight: '44px',
-                    backgroundColor: '#fefeff'
+                    backgroundColor: '#b376f5'
                   }}>
           <option value={1}>1. Dizzy/Shaky</option>
           <option value={2}>2. Irritable/Headache</option>
@@ -260,7 +260,7 @@ const DailyTracker = ({
                     width: '100%',
                     fontSize: '1rem',
                     minHeight: '44px',
-                    backgroundColor: '#fefeff'
+                    backgroundColor: '#b376f5'
                   }}>
             <option value="none">No workout</option>
             <option value="team">Team workout (40 points)</option>
