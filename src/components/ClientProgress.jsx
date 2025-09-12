@@ -13,12 +13,13 @@ const ClientProgress = ({ clientEntries, onBack }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Calculate statistics
-  const totalEntries = clientEntries.length;
-  const totalPoints = clientEntries.reduce((sum, entry) => sum + entry.points, 0);
+  // Calculate statistics with safety checks
+  const entries = clientEntries || [];
+  const totalEntries = entries.length;
+  const totalPoints = entries.reduce((sum, entry) => sum + (entry.points || 0), 0);
   const averagePoints = totalEntries > 0 ? Math.round(totalPoints / totalEntries) : 0;
-  const bestDay = totalEntries > 0 ? Math.max(...clientEntries.map(entry => entry.points)) : 0;
-  const bestDayEntry = clientEntries.find(entry => entry.points === bestDay);
+  const bestDay = totalEntries > 0 ? Math.max(...entries.map(entry => entry.points || 0)) : 0;
+  const bestDayEntry = entries.find(entry => entry.points === bestDay);
 
   const stats = [
     { label: 'Total Entries', value: totalEntries, icon: '📝', color: '#667eea' },
@@ -191,7 +192,7 @@ const ClientProgress = ({ clientEntries, onBack }) => {
             📅 Daily Entries History
           </h2>
 
-          {clientEntries.length === 0 ? (
+          {entries.length === 0 ? (
             <div style={{
               textAlign: 'center',
               padding: '40px',
@@ -207,7 +208,7 @@ const ClientProgress = ({ clientEntries, onBack }) => {
               gridTemplateColumns: isDesktop ? 'repeat(2, 1fr)' : '1fr',
               gap: '20px'
             }}>
-              {clientEntries.map((entry, index) => (
+              {entries.map((entry, index) => (
                 <div key={index} style={{
                   background: '#f8fafc',
                   borderRadius: '12px',
