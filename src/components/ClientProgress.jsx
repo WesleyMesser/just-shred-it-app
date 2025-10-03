@@ -16,10 +16,10 @@ const ClientProgress = ({ clientEntries, onBack }) => {
   // Calculate statistics with safety checks
   const entries = clientEntries || [];
   const totalEntries = entries.length;
-  const totalPoints = entries.reduce((sum, entry) => sum + (entry.points || 0), 0);
+  const totalPoints = entries.reduce((sum, entry) => sum + (entry.totalPoints || 0), 0);
   const averagePoints = totalEntries > 0 ? Math.round(totalPoints / totalEntries) : 0;
-  const bestDay = totalEntries > 0 ? Math.max(...entries.map(entry => entry.points || 0)) : 0;
-  const bestDayEntry = entries.find(entry => entry.points === bestDay);
+  const bestDay = totalEntries > 0 ? Math.max(...entries.map(entry => entry.totalPoints || 0)) : 0;
+  const bestDayEntry = entries.find(entry => entry.totalPoints === bestDay);
 
   const stats = [
     { label: 'Total Entries', value: totalEntries, icon: '📝', color: '#667eea' },
@@ -246,8 +246,8 @@ const ClientProgress = ({ clientEntries, onBack }) => {
                       </div>
                     </div>
                     <div style={{
-                      background: entry.points >= 50 ? 'linear-gradient(135deg, #43e97b, #38f9d7)' : 
-                                 entry.points >= 30 ? 'linear-gradient(135deg, #4facfe, #00f2fe)' : 
+                      background: entry.totalPoints >= 50 ? 'linear-gradient(135deg, #43e97b, #38f9d7)' : 
+                                 entry.totalPoints >= 30 ? 'linear-gradient(135deg, #4facfe, #00f2fe)' : 
                                  'linear-gradient(135deg, #667eea, #764ba2)',
                       color: 'white',
                       padding: '8px 16px',
@@ -256,7 +256,7 @@ const ClientProgress = ({ clientEntries, onBack }) => {
                       fontWeight: '600',
                       boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
                     }}>
-                      {entry.points} pts
+                      {entry.totalPoints} pts
                     </div>
                   </div>
 
