@@ -35,15 +35,18 @@ const DailyTracker = ({
   };
 
   const habitItems = [
-    { label: 'Satiety (1-10)', value: satiety, setter: setSatiety, emoji: '🍽️', description: 'Rate your fullness after meals' },
-    { label: 'Water Intake (cups)', value: water, setter: setWater, emoji: '💧', description: 'How many cups of water today?' },
-    { label: 'Fruits & Vegetables', value: fruitsVeggies, setter: setFruitsVeggies, emoji: '🥗', description: 'Servings of fruits and vegetables' },
-    { label: 'Nutrition Choice', value: nutritionChoice, setter: setNutritionChoice, emoji: '🥑', description: 'Healthy food choices made' },
-    { label: 'Rejuvenation (1-10)', value: rejuvenation, setter: setRejuvenation, emoji: '😌', description: 'Rate your rest and recovery' },
-    { label: 'Workout', value: workout, setter: setWorkout, emoji: '🏋️', description: 'Main workout completed' },
-    { label: 'Extra Workout', value: extraWorkout, setter: setExtraWorkout, emoji: '💪', description: 'Additional exercise session' },
-    { label: 'Weekly Bonus', value: weeklyBonus, setter: setWeeklyBonus, emoji: '⭐', description: 'Weekly challenge completed' },
-    { label: 'Special Events', value: specialEvents, setter: setSpecialEvents, emoji: '🎉', description: 'Special activities or events' }
+    { label: 'Satiety (1-10)', value: satiety, setter: setSatiety, emoji: '🍽️', description: 'Rate your fullness after meals', type: 'number', min: 1, max: 10 },
+    { label: 'Water Intake (cups)', value: water, setter: setWater, emoji: '💧', description: 'How many cups of water today?', type: 'number', min: 0, max: 20 },
+    { label: 'Fruits & Vegetables', value: fruitsVeggies, setter: setFruitsVeggies, emoji: '🥗', description: 'Servings of fruits and vegetables', type: 'number', min: 0, max: 10 },
+    { label: 'Nutrition Choice', value: nutritionChoice, setter: setNutritionChoice, emoji: '🥑', description: 'Healthy food choices made', type: 'number', min: 0, max: 5 },
+    { label: 'Rejuvenation (1-10)', value: rejuvenation, setter: setRejuvenation, emoji: '😌', description: 'Rate your rest and recovery', type: 'number', min: 1, max: 10 },
+    { label: 'Workout', value: workout, setter: setWorkout, emoji: '🏋️', description: 'Main workout completed', type: 'select', options: [
+      { value: 'none', label: 'No Workout' },
+      { value: 'team', label: 'Team Workout' },
+      { value: 'other', label: 'Other Workout' }
+    ]},
+    { label: 'Extra Workout', value: extraWorkout, setter: setExtraWorkout, emoji: '💪', description: 'Additional exercise session', type: 'number', min: 0, max: 5 },
+    { label: 'Weekly Bonus', value: weeklyBonus, setter: setWeeklyBonus, emoji: '⭐', description: 'Weekly challenge completed', type: 'number', min: 0, max: 5 }
   ];
 
   return (
@@ -209,24 +212,49 @@ const DailyTracker = ({
                     </div>
                   </div>
                   
-                  <input
-                    type="number"
-                    value={item.value}
-                    onChange={(e) => item.setter(e.target.value)}
-                    min="0"
-                    max="10"
-                    style={{
-                      width: '100%',
-                      padding: '12px 16px',
-                      border: '2px solid #e2e8f0',
-                      borderRadius: '8px',
-                      fontSize: '1rem',
-                      transition: 'border-color 0.2s ease',
-                      boxSizing: 'border-box'
-                    }}
-                    onFocus={(e) => e.target.style.borderColor = '#6f42c1'}
-                    onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
-                  />
+                  {item.type === 'select' ? (
+                    <select
+                      value={item.value}
+                      onChange={(e) => item.setter(e.target.value)}
+                      style={{
+                        width: '100%',
+                        padding: '12px 16px',
+                        border: '2px solid #e2e8f0',
+                        borderRadius: '8px',
+                        fontSize: '1rem',
+                        transition: 'border-color 0.2s ease',
+                        boxSizing: 'border-box',
+                        backgroundColor: 'white'
+                      }}
+                      onFocus={(e) => e.target.style.borderColor = '#6f42c1'}
+                      onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                    >
+                      {item.options.map(option => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="number"
+                      value={item.value}
+                      onChange={(e) => item.setter(Number(e.target.value))}
+                      min={item.min || 0}
+                      max={item.max || 10}
+                      style={{
+                        width: '100%',
+                        padding: '12px 16px',
+                        border: '2px solid #e2e8f0',
+                        borderRadius: '8px',
+                        fontSize: '1rem',
+                        transition: 'border-color 0.2s ease',
+                        boxSizing: 'border-box'
+                      }}
+                      onFocus={(e) => e.target.style.borderColor = '#6f42c1'}
+                      onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                    />
+                  )}
                 </div>
               ))}
             </div>

@@ -506,20 +506,39 @@ function App() {
 
   const calculateDailyPoints = () => {
     let points = 0;
+    
+    // Satiety points (30 points for moderate fullness)
     if (satiety >= 3 && satiety <= 6) points += 30;
-    if (water) points += 30;
-    if (fruitsVeggies) points += 30;
-    if (nutritionChoice) points += 20;
-    if (rejuvenation) points += 20;
+    
+    // Water points (30 points for drinking water)
+    if (water && water > 0) points += 30;
+    
+    // Fruits & vegetables points (30 points for eating fruits/veggies)
+    if (fruitsVeggies && fruitsVeggies > 0) points += 30;
+    
+    // Nutrition choice points (20 points for healthy choices)
+    if (nutritionChoice && nutritionChoice > 0) points += 20;
+    
+    // Rejuvenation points (20 points for good rest/recovery)
+    if (rejuvenation && rejuvenation >= 7) points += 20;
+    
+    // Workout points
     if (workout === 'team') points += 40;
     if (workout === 'other') points += 20;
-    if (extraWorkout) points += 10;
-    if (weeklyBonus) points += 10;
+    
+    // Extra workout points (10 points for additional exercise)
+    if (extraWorkout && extraWorkout > 0) points += 10;
+    
+    // Weekly bonus points (10 points for weekly challenges)
+    if (weeklyBonus && weeklyBonus > 0) points += 10;
+    
+    // Special events points (10 points each)
     if (specialEvents.kickoff) points += 10;
     if (specialEvents.sleepLecture) points += 10;
     if (specialEvents.nutritionLecture) points += 10;
     if (specialEvents.acupunctureLecture) points += 10;
     if (specialEvents.meditationWorkshop) points += 10;
+    
     return points;
   };
 
@@ -1294,7 +1313,7 @@ function App() {
           setWeeklyBonus={setWeeklyBonus}
           specialEvents={specialEvents}
           setSpecialEvents={setSpecialEvents}
-          calculateDailyPoints={calculateDailyPoints}
+          dailyPoints={calculateDailyPoints()}
           isLoading={isLoading}
           message={message}
           error={error}
