@@ -1,12 +1,7 @@
-# React + Vite
+# Just Shred It - Web Wellness/Fitness Tracking App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a web app that can be used to track lifestyle metrics for the South Davis Recreation Center's "Just Shred It" 6-week fitness program. It's been equipped for use by both clients and trainers.
 
-Currently, two official plugins are available:
+It is live at https://just-shred-it.web.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Built using REACT Native using the Cursor IDE.
